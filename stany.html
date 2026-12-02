@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stany i komponenty · Koszulka Fachowca</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonty/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonty.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/wspolne.css">
+<link rel="stylesheet" href="assets/css/jak.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sklep.css">
+<link rel="stylesheet" href="assets/css/zamowienie.css">
+<link rel="stylesheet" href="assets/css/konto.css">
+<link rel="stylesheet" href="assets/css/informacje.css">
+<link rel="stylesheet" href="assets/css/pomarancz.css">
+</head>
+<body class="gl podstrona inf inf--stany">
+
+<a class="skok" href="#tresc">Przejdź do treści</a>
+<header class="nagl nagl--prosty"><div class="kont nagl__g"><a class="logo" href="glowna.html" aria-label="Koszulka Fachowca, strona główna"><img src="assets/logo/koszulka-fachowca-pionowe-biale.svg" alt="Koszulka Fachowca" width="250" height="84"></a><div class="nagl__akcje"><span>Stany i komponenty</span></div></div></header>
+<span id="tresc"></span>
+<main class="inf-main"><div class="kont"><div class="inf-glowa"><h1 class="inf-h1 inf-h1--s">Stany interfejsu i wspólne komponenty</h1></div>
+<div class="inf-stany">
+  <div class="karta kol"><h4>Przyciski</h4><div class="rzad"><button class="btn" type="button">Główny</button><button class="btn btn--2" type="button">Drugorzędny</button><button class="btn btn--tekst" type="button">Tekstowy</button><button class="btn" type="button" disabled>Nieaktywny</button><button class="btn btn--laduje" type="button">Ładowanie</button></div></div>
+  <div class="inf-ciemna inf-ciemna--karta"><img class="inf-ciemna__tlo" src="assets/hero-tla/tlo-04-p.webp" alt="" loading="lazy"><span class="inf-ciemna__welon"></span><h4>Przyciski na ciemnej karcie</h4><div class="rzad"><button class="btn" type="button">Główny</button><button class="btn btn--2" type="button">Drugorzędny</button><button class="btn btn--tekst" type="button">Tekstowy</button></div></div>
+  <div class="karta kol"><h4>Pola formularza</h4><div class="siatka s4">
+    <div class="pole"><label for="s1">Puste</label><input id="s1" type="text"></div>
+    <div class="pole"><label for="s2">Wypełnione</label><input id="s2" type="text" value="Wartość"></div>
+    <div class="pole pole--blad"><label for="s3">Błąd</label><input id="s3" type="text" aria-describedby="s3b"><span class="pole__blad" id="s3b">Komunikat mówi, jak poprawić pole.</span></div>
+    <div class="pole"><label for="s4">Nieaktywne</label><input id="s4" type="text" disabled></div></div>
+    <div class="rzad"><label class="wybor"><input type="checkbox" checked> Pole wyboru</label><label class="wybor"><input type="radio" checked> Opcja</label></div></div>
+  <div class="karta kol"><h4>Zgody i klauzula pod formularzem</h4>
+    <div class="kol inf-zgody">
+      <label class="wybor"><input type="checkbox" required> <span>Akceptuję <a href="regulamin.html">Regulamin sklepu</a>. <span class="inf-wym" aria-hidden="true">*</span></span></label>
+      <label class="wybor"><input type="checkbox" required> <span>Zapoznałem/am się z <a href="polityka-prywatnosci.html">Polityką prywatności</a> i przyjmuję do wiadomości zasady przetwarzania moich danych w celu realizacji zamówienia. <span class="inf-wym" aria-hidden="true">*</span></span></label>
+    </div>
+    <p class="inf-klauzula">Administratorem Twoich danych osobowych jest ERNIS LAB, ul. W.Witosa 77, 32-851 Jadowniki. Przetwarzamy je, aby zrealizować zamówienie (art. 6 ust. 1 lit. b RODO). Szczegóły w <a href="polityka-prywatnosci.html">Polityce prywatności</a>.</p>
+    <small>Każda zgoda ma osobne pole, żadne nie jest zaznaczone na starcie. Klauzula stoi pod każdym formularzem, który zbiera dane.</small></div>
+  <div class="karta kol"><h4>Komunikaty</h4><div class="kom"><span><b>Informacja albo powodzenie.</b> Krótkie zdanie o tym, co się stało.</span></div><div class="kom kom--blad"><span><b>Błąd.</b> Co poszło źle i co zrobić dalej.</span></div></div>
+  <div class="karta kol"><h4>Błędy logowania i rejestracji</h4>
+    <div class="kom kom--blad" role="alert"><span><b>Nie udało się zalogować.</b> Adres e-mail lub hasło są nieprawidłowe. Sprawdź dane albo ustaw nowe hasło.</span></div>
+    <div class="siatka s2">
+    <div class="pole pole--blad"><label for="s5">Adres email *</label><input id="s5" type="email" aria-describedby="s5b"><span class="pole__blad" id="s5b">Konto z tym adresem już istnieje. Zaloguj się albo ustaw nowe hasło.</span></div>
+    <div class="pole pole--blad"><label for="s6">Hasło *</label><input id="s6" type="password" aria-describedby="s6b"><span class="pole__blad" id="s6b">Hasło jest za krótkie. Użyj co najmniej 8 znaków.</span></div></div>
+    <small>Błąd logowania stoi nad formularzem i nie zdradza, czy konto istnieje. Błąd rejestracji stoi przy polu. Puste pola i brak wymaganych zgód zatrzymują formularz z komunikatem „Uzupełnij pola oznaczone gwiazdką.” Podgląd: logowanie.html, przełącznik stanu.</small></div>
+  <div class="karta kol"><h4>Statusy wizualizacji</h4><div class="rzad"><span class="status ">Do przygotowania</span><span class="status status--oczekuje">Oczekuje na akceptację</span><span class="status status--poprawki">Wymaga poprawek</span><span class="status status--ok">Zaakceptowano</span></div><small>Statusy różnią się kształtem znaku, a w designie także kolorem.</small></div>
+  <div class="karta kol"><h4>Ładowanie treści</h4><div class="siatka s4"><div class="kol"><div class="ph" style="--ar:1/1;background-image:none"></div><div class="postep" style="--p:70%"><i style="background:var(--obrys)"></i></div><div class="postep" style="--p:40%"><i style="background:var(--obrys)"></i></div></div><div class="kol"><div class="ph" style="--ar:1/1;background-image:none"></div><div class="postep" style="--p:70%"><i style="background:var(--obrys)"></i></div><div class="postep" style="--p:40%"><i style="background:var(--obrys)"></i></div></div><div class="kol"><div class="ph" style="--ar:1/1;background-image:none"></div><div class="postep" style="--p:70%"><i style="background:var(--obrys)"></i></div><div class="postep" style="--p:40%"><i style="background:var(--obrys)"></i></div></div><div class="kol"><div class="ph" style="--ar:1/1;background-image:none"></div><div class="postep" style="--p:70%"><i style="background:var(--obrys)"></i></div><div class="postep" style="--p:40%"><i style="background:var(--obrys)"></i></div></div></div><small>Szkielet kafelków w czasie ładowania listy i filtrów.</small></div>
+  <div class="karta kol"><h4>Mechanizm zgód (istniejący, w nowej stylistyce)</h4>
+    <div class="kom" style="flex-direction:column"><b>Używamy plików cookie</b><span>Możemy je zamieścić w celu analizy danych dotyczących odwiedzających, ulepszenia naszej strony internetowej, pokazania spersonalizowanych treści i zapewnienia Państwu wspaniałego doświadczenia na stronie internetowej. Aby uzyskać więcej informacji na temat plików cookie, których używamy, otwórz ustawienia.</span>
+    <div class="rzad"><button class="btn" type="button">Akceptuj wszystko</button><button class="btn" type="button">Nie zgadzam się</button><button class="btn btn--2" type="button">Dostosuj</button></div></div>
+    <small class="brak-tresci" data-brak="czeka na nazwę wtyczki zgód, żeby ustalić zakres stylowania"></small></div>
+  <div class="karta kol"><h4>Banery promocyjne</h4><div class="siatka s2 brak-tresci" data-brak="czeka na treść banerów"><div class="foto" style="--ar:16/10;"><img src="assets/marka/01-koszulka-plecy.jpg" alt="" loading="lazy"></div><div class="foto" style="--ar:6/1;"><img src="assets/marka/06-ekipa.jpg" alt="" loading="lazy"></div></div></div>
+</div></div></main>
+
+<script src="assets/js/wspolne.js" defer></script>
+<script src="assets/js/sklep.js"></script>
+</body>
+</html>

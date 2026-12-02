@@ -1,0 +1,116 @@
+/* „Jak zamawiać” (J01 token, J04; J05 usunięta 2.12): wydzielone z glowna.css 2.12.2026, bo token J01 idzie też na podstrony
+   (Grzegorz: „użyj tego tokenu na podstronach”). Ładują go glowna.html i wszystkie podstrony po wspolne.css. */
+/* ------------------------------------------------------------ jak zamawiać */
+.j { padding: var(--sekcja-m); }
+.j__karta { position: relative; overflow: hidden; padding: 30px 20px 24px; border-radius: var(--r-xl); background: var(--grafit); color: #fff; }
+.j__karta > * { position: relative; z-index: 1; }
+.j__karta > .j__tlo, .j__karta > .j__welon, .j__karta > .j__pas { position: absolute; z-index: 0; }
+.j__tlo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.j__welon { inset: 0; background: linear-gradient(180deg, rgb(25 25 24 / .55) 0, rgb(25 25 24 / .92) 45%, rgb(25 25 24 / .96) 100%); }
+.j__pas { display: none; }
+.j__h { font-size: var(--t-sekcja-m); font-weight: 800; line-height: 1.15; }
+.j__i { display: flex; align-items: center; padding: 14px 18px; border-radius: 16px; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.j__i em { color: var(--pomarancz); }
+.j__i { gap: 14px; }
+.j__ik { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.j__ik .ik { width: 20px; height: 20px; }
+.j__i--pom .j__ik { background: #fff; color: var(--pomarancz); }
+.j__i--biala { background: #fff; color: var(--grafit); }
+.j__i--pom { background: var(--pomarancz); color: #fff; }
+.j .przycisk--bialy { width: 100%; min-height: 54px; margin-top: 20px; font-size: 15px; }
+
+/* telefon: kroki w pionie, numer w kwadracie na wspólnej linii */
+.j1__kroki { position: relative; }
+.j1__kroki::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 3px; background: rgb(255 255 255 / .9); }
+.j1__kroki li { position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 14px; min-height: 44px; }
+.j1__kroki li + li { margin-top: 12px; }
+.j1__nr { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.j1__nr .ik { width: 22px; height: 22px; }
+.j__info { display: grid; gap: 10px; margin-top: 22px; }
+/* J01: dwie karty z wyróżnień sklepu pod kartami minimum i czasu (2.12, pasek przed stopką wypadł) */
+.j1__info { grid-template-columns: 1fr 1fr; }
+.j1__info .j__i:not(.j__i--dop) { grid-column: 1 / -1; }
+.j1__info .j__i--dop { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+.j1__info .j__i--dop br { display: none; }   /* 390: tekst łamie się sam, twardy enter dawał „lub za / pobraniem” */
+
+.j4__tasma { margin: 22px -20px 0 -6px; }
+.j4__miarka { width: 100%; height: auto; }
+.j4__kroki { margin-top: 10px; }
+.j4__kroki li { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 10px; }
+.j4__kroki li + li { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .16); }
+.j4__nr { color: var(--pomarancz); font-size: 30px; font-weight: 800; line-height: 1; }
+.j4__dol { display: grid; gap: 10px; margin-top: 22px; }
+.j4__dol .przycisk { margin-top: 10px; }
+
+
+@media (min-width: 1100px) {
+  .j { padding: calc(var(--odstep-karty) * var(--u)) calc(60 * var(--u)); }
+  .j__karta { width: calc(1320 * var(--u)); margin-inline: auto; padding: 0; border-radius: calc(32 * var(--u)); }
+  .j__tlo { inset: auto; left: 0; width: 100%; height: auto; }
+  .j__welon { background: linear-gradient(90deg, rgb(25 25 24) 0, rgb(25 25 24) 45%, rgb(25 25 24 / .35) 80%, rgb(25 25 24 / 0) 100%); }
+  .j__pas { display: block; left: 0; right: 0; }
+  .j__h { position: absolute !important; left: calc(64 * var(--u)); font-size: calc(var(--t-sekcja) * var(--u)); line-height: calc(var(--t-sekcja-lh) * var(--u)); }
+  .j__i { gap: calc(20 * var(--u)); padding: 0 calc(24 * var(--u)) 0 calc(28 * var(--u)); border-radius: calc(20 * var(--u)); }
+  .j__ik { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+  .j__ik .ik { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+  .j .przycisk--bialy { width: max-content; margin: 0; border-width: 2.5px; }
+
+  /* J01 */
+  .j1 .j__karta { height: calc(424 * var(--u)); }   /* 548 → 424 (Grzegorz 2.12: „mniejsze napisy, niższe sekcje”) */   /* bez przycisku i mniejsza (Grzegorz 2.12) */
+  .j1 .j__tlo { top: calc(-160 * var(--u)); }
+  .j1 .j__pas { top: calc(120 * var(--u)); height: calc(300 * var(--u));
+    background: linear-gradient(180deg, rgb(25 25 24 / 0) 0, rgb(25 25 24 / .93) 18%, rgb(25 25 24 / .93) 82%, rgb(25 25 24 / 0) 100%); }
+  .j1 .j__h { top: calc(40 * var(--u)); }
+  .j1__kroki { position: absolute !important; left: calc(64 * var(--u)); right: calc(64 * var(--u)); top: calc(122 * var(--u)); display: grid;
+    grid-template-columns: repeat(7, 1fr); margin: 0; }
+  .j1__kroki::before { left: calc(100% / 14); right: calc(100% / 14); top: calc(25 * var(--u)); bottom: auto; width: auto; height: calc(2 * var(--u)); background: rgb(255 255 255 / .55); }
+  .j1__kroki li { display: flex; flex-direction: column; align-items: center; gap: 0; min-height: 0; }
+  .j1__kroki li + li { margin: 0; }
+  .j1__nr { width: calc(52 * var(--u)); height: calc(52 * var(--u)); box-shadow: 0 0 0 calc(6 * var(--u)) var(--grafit); }
+  .j1__nr .ik { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+  .j1__t { margin-top: calc(14 * var(--u)); padding: 0 calc(8 * var(--u)); font-size: max(12px, calc(14 * var(--u))); font-weight: 500; line-height: calc(19 * var(--u)); text-align: center; color: rgb(255 255 255 / .88); }
+  .j1__info { position: absolute !important; left: calc(64 * var(--u)); right: calc(64 * var(--u)); top: calc(312 * var(--u)); display: flex; gap: calc(24 * var(--u)); margin: 0; }
+  .j1__info .j__i { flex: 1; height: calc(72 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(22 * var(--u)); }
+  .j1__info .j__ik { width: calc(44 * var(--u)); height: calc(44 * var(--u)); }
+  .j1__info .j__ik .ik { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .j1__info { gap: calc(16 * var(--u)); }
+  .j1__info .j__i { flex: 1 1 auto; padding: 0 calc(20 * var(--u)) 0 calc(16 * var(--u)); gap: calc(14 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(19 * var(--u)); }
+  .j1__info .j__i:not(.j__i--dop) { grid-column: auto; }
+  .j1__info .j__i--dop { flex-direction: row; align-items: center; padding: 0 calc(20 * var(--u)) 0 calc(16 * var(--u)); }
+  .j1__info .j__i--dop br { display: inline; }
+  .j1 .przycisk--bialy { position: absolute !important; left: calc(64 * var(--u)); top: calc(680 * var(--u)); height: calc(72 * var(--u));
+    padding: 0 calc(40 * var(--u)); font-size: calc(22 * var(--u)); }
+
+  /* J04 */
+  .j4 .j__karta { height: calc(600 * var(--u)); }   /* niższa (Grzegorz 2.12: „zbyt wysoka sekcja”) */
+  .j4 .j__tlo { top: calc(-90 * var(--u)); }
+  .j4 .j__pas { top: calc(90 * var(--u)); height: calc(400 * var(--u));
+    background: linear-gradient(180deg, rgb(25 25 24 / 0) 0, rgb(25 25 24 / .93) 12%, rgb(25 25 24 / .93) 86%, rgb(25 25 24 / 0) 100%); }
+  .j4 .j__h { top: calc(44 * var(--u)); }
+  .j4__tasma { position: absolute !important; left: calc(36 * var(--u)); top: calc(92 * var(--u)); width: calc(1310 * var(--u)); margin: 0; }
+  .j4__kroki { position: absolute; left: 0; right: 0; top: calc(100% - 6 * var(--u)); margin: 0; }
+  .j4__kroki li { position: absolute; left: var(--x); top: 0; display: block; width: calc(160 * var(--u)); transform: translateX(-50%); text-align: center; }
+  .j4__kroki li + li { margin: 0; padding: 0; border: 0; }
+  .j4__nr { display: block; font-size: calc(46 * var(--u)); line-height: calc(52 * var(--u)); }
+  .j4__t { display: block; margin-top: calc(4 * var(--u)); font-size: max(12px, calc(14 * var(--u))); line-height: calc(19 * var(--u)); }
+  .j4__dol { position: absolute !important; left: calc(64 * var(--u)); right: calc(64 * var(--u)); top: calc(492 * var(--u)); display: flex; align-items: center;
+    gap: calc(24 * var(--u)); margin: 0; }
+  .j4__dol .j__i { height: calc(84 * var(--u)); font-size: calc(19 * var(--u)); line-height: calc(24 * var(--u)); }
+  .j4__dol .j__ik { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+  .j4__dol .j__i--pom { width: calc(384 * var(--u)); }
+  .j4__dol .j__i--biala { width: calc(380 * var(--u)); }
+  .j4 .przycisk--bialy { height: calc(78 * var(--u)); margin: 0 0 0 calc(36 * var(--u)); padding: 0 calc(40 * var(--u)); font-size: calc(22 * var(--u)); }
+
+}
+
+
+/* telefon, 2.12 Grzegorz „dopracuj sekcje na mobile”: odstęp pod nagłówkiem, mniejszy tekst kroków wyrównany do ikon */
+@media (max-width: 1099px) {
+  .j1 .j__h { margin-bottom: 22px; }
+  .j1__kroki::before { left: 19px; top: 20px; bottom: 20px; width: 2px; }
+  .j1__kroki li { grid-template-columns: 40px 1fr; gap: 14px; min-height: 40px; }
+  .j1__kroki li + li { margin-top: 14px; }
+  .j1__nr { width: 40px; height: 40px; }
+  .j1__nr .ik { width: 20px; height: 20px; }
+  .j1__t { font-size: 15px; font-weight: 500; line-height: 1.4; color: rgb(255 255 255 / .9); }
+}

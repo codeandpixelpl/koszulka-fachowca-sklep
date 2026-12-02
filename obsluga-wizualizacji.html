@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsługa wizualizacji · Koszulka Fachowca</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonty/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonty.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/wspolne.css">
+<link rel="stylesheet" href="assets/css/jak.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sklep.css">
+<link rel="stylesheet" href="assets/css/zamowienie.css">
+<link rel="stylesheet" href="assets/css/konto.css">
+<link rel="stylesheet" href="assets/css/informacje.css">
+<link rel="stylesheet" href="assets/css/pomarancz.css">
+</head>
+<body class="gl podstrona inf inf--obsluga">
+
+<a class="skok" href="#tresc">Przejdź do treści</a>
+<header class="nagl nagl--prosty"><div class="kont nagl__g"><a class="logo" href="glowna.html" aria-label="Koszulka Fachowca, strona główna"><img src="assets/logo/koszulka-fachowca-pionowe-biale.svg" alt="Koszulka Fachowca" width="250" height="84"></a><div class="nagl__akcje"><span>Panel obsługi · Wizualizacje</span></div></div></header>
+<span id="tresc"></span>
+<main class="inf-main"><div class="kont">
+  <div class="inf-glowa">
+    <h1 class="inf-h1 inf-h1--s">Wizualizacje</h1>
+    <p class="maly">Układ funkcjonalny dla obsługi sklepu, zbudowany z komponentów sklepu. Bez indywidualnego projektu graficznego panelu.</p>
+  </div>
+  <div class="karta kol inf-tabela">
+    <div class="rzad rzad--rozstaw"><div class="rzad inf-filtry inf-filtry--male"><button type="button" class="znacznik" aria-pressed="true">Wszystkie</button><button type="button" class="znacznik" aria-pressed="false">Do przygotowania</button><button type="button" class="znacznik" aria-pressed="false">Oczekuje na akceptację</button><button type="button" class="znacznik" aria-pressed="false">Wymaga poprawek</button><button type="button" class="znacznik" aria-pressed="false">Zaakceptowano</button></div><span class="znacznik inf-licznik">Czekają na decyzję klienta: 1</span></div>
+    <table class="tab tab--karty"><thead><tr><th>Zamówienie</th><th>Pozycja</th><th>Status</th><th>Wersja</th><th>Uwagi</th><th></th></tr></thead><tbody><tr><td data-e="Zamówienie">nr 00000</td><td data-e="Pozycja">Koszulka Malfini 200g z nadrukiem</td><td data-e="Status"><span class="status status--oczekuje">Oczekuje na akceptację</span></td><td data-e="Wersja">Wersja 2</td><td data-e="Uwagi">czeka na klienta</td><td><a class="btn btn--2" href="#zamowienie">Otwórz</a></td></tr><tr><td data-e="Zamówienie">nr 00000</td><td data-e="Pozycja">Polar JHK Premium z haftem</td><td data-e="Status"><span class="status status--ok">Zaakceptowano</span></td><td data-e="Wersja">Wersja 1</td><td data-e="Uwagi"></td><td><a class="btn btn--2" href="#zamowienie">Otwórz</a></td></tr><tr><td data-e="Zamówienie">nr 00000</td><td data-e="Pozycja">Bluza JHK z kapturem z nadrukiem</td><td data-e="Status"><span class="status status--poprawki">Wymaga poprawek</span></td><td data-e="Wersja">Wersja 1</td><td data-e="Uwagi">uwagi klienta</td><td><a class="btn btn--2" href="#zamowienie">Otwórz</a></td></tr><tr><td data-e="Zamówienie">nr 00000</td><td data-e="Pozycja">Czapka z daszkiem z nadrukiem</td><td data-e="Status"><span class="status ">Do przygotowania</span></td><td data-e="Wersja">brak</td><td data-e="Uwagi">nowe zamówienie</td><td><a class="btn btn--2" href="#zamowienie">Otwórz</a></td></tr></tbody></table>
+  </div>
+
+  <div class="inf-sek kol kol--luz" id="zamowienie">
+    <h2 class="inf-h2">Zamówienie nr 00000</h2>
+    <div class="dwie">
+      <div class="kol kol--luz">
+        <div class="karta kol"><div class="rzad rzad--rozstaw"><div class="inf-poz-t"><span class="inf-mini"><img src="assets/glowna/p-01.webp" alt="" width="640" height="960" loading="lazy"></span><h3>Koszulka Malfini 200g z nadrukiem</h3></div><span class="status status--poprawki">Wymaga poprawek</span></div>
+          <small>Kolor: czarny · Rozmiar: XL, 10 szt. · Miejsce nadruku: lewa pierś i plecy · Plik klienta: nazwa pliku</small>
+          <div class="kom"><span><b>Uwagi klienta do wersji 1:</b> treść uwag klienta</span></div>
+          <h4>Dodaj wersję 2</h4>
+          <div class="plik"><p>Przeciągnij plik wizualizacji albo</p><button class="btn btn--2" type="button" style="margin-top:10px">Wybierz plik</button></div>
+          <div class="pole"><label for="o-poz">Pozycja zamówienia</label><select id="o-poz"><option>Koszulka Malfini 200g z nadrukiem, czarny, XL, 10 szt.</option><option>Polar JHK Premium z haftem, grafit, L, 4 szt.</option></select></div>
+          <div class="pole"><label for="o-kom">Komentarz dla klienta (nieobowiązkowy)</label><textarea id="o-kom"></textarea></div>
+          <div class="rzad"><button class="btn" type="button">Opublikuj wersję 2</button><small>Publikacja wysyła klientowi e-mail z linkiem. Status zmieni się na „Oczekuje na akceptację”.</small></div>
+        </div>
+        <div class="karta kol"><div class="rzad rzad--rozstaw"><div class="inf-poz-t"><span class="inf-mini"><img src="assets/glowna/p-03.webp" alt="" width="640" height="960" loading="lazy"></span><h3>Polar JHK Premium z haftem</h3></div><span class="status status--ok">Zaakceptowano</span></div>
+          <small>Wersja 1 zaakceptowana DD.MM.RRRR, godz. GG:MM</small>
+          <div class="rzad"><button class="btn btn--2" type="button">Dodaj nową wersję</button><small>Nowa wersja cofa akceptację i wymaga ponownej decyzji klienta.</small></div></div>
+      </div>
+      <div class="kol">
+        <div class="karta kol"><h4>Link klienta</h4><p class="maly">Jeden link na zamówienie, ważny do zakończenia zamówienia.</p><button class="btn btn--2" type="button">Kopiuj link</button><button class="btn btn--2" type="button">Wyślij przypomnienie</button><button class="btn btn--tekst" type="button">Unieważnij link</button></div>
+        <div class="karta kol"><h4>Historia</h4><ul class="kol maly" style="gap:6px"><li>DD.MM.RRRR · klient zgłosił poprawki do wersji 1 (koszulka)</li><li>DD.MM.RRRR · klient zaakceptował wersję 1 (polar)</li><li>DD.MM.RRRR · opublikowano wersję 1, wysłano e-mail</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div></main>
+
+<script src="assets/js/wspolne.js" defer></script>
+<script src="assets/js/sklep.js"></script>
+</body>
+</html>

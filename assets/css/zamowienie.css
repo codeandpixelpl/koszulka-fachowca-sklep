@@ -1,0 +1,457 @@
+/* Koszyk, pusty koszyk, zamówienie, potwierdzenie w stylu nowej strony głównej (2.12.2026).
+   Reguły tylko pod body.zam (klasa nadawana w strony_sklep.py). Tokeny: blok „zamówienie” w tokens.css.
+   Telefon jest bazą; od 700 px tablet, od 1100 px wymiary z siatki strony głównej mnożone przez --u. */
+
+/* ------------------------------------------------------------ szkielet widoku */
+.zam .zam__main { padding-bottom: 40px; }
+.zam .zam__main > .w, .zam .nagl--prosty > .w, .zam .stopka--krotka > .w { width: calc(100% - 2 * var(--bok-m)); max-width: none; margin-inline: auto; padding: 0; }
+.zam .zam__main :where(h1, h2, h3) { margin: 0; }
+
+.zam__gora { display: flex; flex-direction: column; gap: 14px; padding: 20px 0 18px; }
+.zam__h1 { font-size: var(--zam-h1-m); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+
+.zam__uklad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.zam__kol, .zam__bok { display: grid; gap: 16px; min-width: 0; }
+
+/* etapy zamówienia */
+/* etapy na środku strony, numer i nazwa na jednej osi, między etapami ukośnik zamiast kreski */
+.zam .kroki-pas { display: flex; align-items: center; justify-content: center; gap: 0; margin: 0; padding: 0; font-size: 13px; font-weight: 700; line-height: 1; }
+.zam .kroki-pas li { display: flex; align-items: center; gap: 8px; color: var(--szary); white-space: nowrap; }
+.zam .kroki-pas li + li::before { content: "/"; content: "/" / ""; margin: 0 14px; color: var(--linia); font-size: 18px; font-weight: 400; }
+.zam .kroki-pas li::after, .zam .kroki-pas li:last-child::after { content: none; }
+.kroki-pas__nr { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 2px solid var(--linia); border-radius: 50%; background: #fff;
+  color: var(--szary); font-size: 13px; font-weight: 800; }
+.zam .kroki-pas .tu { color: var(--grafit); text-decoration: none; }
+.zam .kroki-pas .tu .kroki-pas__nr { border-color: var(--grafit); background: var(--grafit); color: #fff; }
+.zam .kroki-pas .zrobione .kroki-pas__nr { border-color: var(--pomarancz); background: var(--pomarancz) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  color: transparent; }
+@media (max-width: 519px) {   /* na telefonie nazwa tylko przy bieżącym etapie, numery zostają */
+  .zam .kroki-pas li:not(.tu) .kroki-pas__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ------------------------------------------------------------ przyciski */
+.zam .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px;
+  border: 2px solid var(--pomarancz); border-radius: var(--zam-r-pola); background: var(--pomarancz); color: var(--grafit);
+  font: 800 14px/1.2 var(--kroj); letter-spacing: .08em; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer;
+  transition: background var(--czas), border-color var(--czas), color var(--czas); }
+.zam .btn:hover { background: var(--pomarancz-jasny); border-color: var(--pomarancz-jasny); }
+.zam .btn .ik { width: 18px; height: 18px; transition: transform var(--czas); }
+.zam .btn:hover .ik { transform: translateX(3px); }
+.zam .btn--2 { background: transparent; border-color: var(--grafit); color: var(--grafit); }
+.zam .btn--2:hover { background: var(--grafit); border-color: var(--grafit); color: #fff; }
+.zam .btn[disabled] { background: var(--beton); border-color: var(--beton); color: #6F6E69; cursor: not-allowed; }
+.zam .btn--pelny { width: 100%; }
+.zam .przycisk { min-height: 44px; padding: 0 16px; font-size: 13px; }
+
+/* ------------------------------------------------------------ komunikaty: biała karta z ikoną w kółku */
+.zam .kom { align-items: center; gap: 12px 14px; padding: 12px 16px; border: 0; border-radius: 16px; background: #fff; color: var(--grafit);
+  font-size: 15px; line-height: 1.45; font-weight: 500; }
+.zam .kom::after { content: ""; order: -1; flex: none; width: var(--zam-kolko); height: var(--zam-kolko); border-radius: 50%;
+  background: var(--pomarancz) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='6.5' r='2' fill='white'/%3E%3Cpath d='M12 11v7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.zam .kom::before { order: -2; }
+.zam .kom--ok::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.zam .kom--blad { box-shadow: inset 0 0 0 2px var(--blad); }
+.zam .kom--blad::after { background-color: var(--blad); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='18.5' r='2' fill='white'/%3E%3C/svg%3E"); }
+.zam .kom > span { flex: 1 1 0; min-width: 0; }
+.zam .kom b { font-weight: 800; }
+.zam .kom a, .zam .maly a, .zam .wybor a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--pomarancz);
+  text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.zam .kom a:hover, .zam .maly a:hover, .zam .wybor a:hover { color: var(--pomarancz); }
+
+/* karty */
+.zam .karta { padding: 20px 18px; border: 0; border-radius: 20px; background: #fff; }
+.zam__kh { font-size: 19px; font-weight: 800; line-height: 1.25; }
+
+/* ------------------------------------------------------------ koszyk */
+.zam__prog { display: grid; gap: 12px; }
+.zam__prog h4 { color: var(--grafit); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.zam .postep { height: 10px; border: 0; border-radius: 999px; background: var(--beton); }
+.zam .postep i { border-radius: 999px; background: var(--pomarancz); }
+/* rabat ilościowy: progi Malfini 200g na skali 0–100 szt., znaczniki pod paskiem */
+.zam__prog-g { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.zam__prog-masz { color: var(--szary); font-size: 13px; font-weight: 600; }
+.zam__prog-t { color: var(--grafit); font-size: 15px; line-height: 1.5; }
+.zam__prog-t b { font-weight: 800; }
+.zam__prog-pas { position: relative; padding: 0 0 44px; }
+.zam__prog-z { position: absolute; left: 0; right: 0; top: -4px; margin: 0; padding: 0; list-style: none; }
+.zam__prog-z li { position: absolute; left: var(--x); display: grid; justify-items: center; transform: translateX(-50%); color: var(--szary); font-size: 11px; line-height: 1.3; white-space: nowrap; }
+.zam__prog-z li::before { content: ""; width: 2px; height: 18px; margin-bottom: 6px; border-radius: 2px; background: var(--zam-obrys-pola); }
+.zam__prog-z b { color: var(--grafit); font-weight: 800; }
+.zam__prog-z .jest, .zam__prog-z .jest b { color: var(--pomarancz); }
+.zam__prog-z .jest::before { background: var(--pomarancz); }
+.zam .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.zam__lista { padding: 2px 18px; border-radius: var(--r-kafel); background: #fff; }
+.zam .poz { grid-template-columns: 84px minmax(0, 1fr); gap: 14px 16px; padding: 18px 0; border: 0; border-top: 1px solid var(--linia-jasna); align-items: start; }
+.zam .poz:first-child, .zam .karta > .zam__kh + .poz { border-top: 0; }
+.zam .poz:last-child { border-bottom: 0; }
+.zam .poz h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.zam .poz dl { gap: 3px 12px; margin-top: 8px; color: var(--szary); font-size: 13px; line-height: 1.45; }
+.zam .poz dd { color: var(--grafit); font-weight: 600; }
+.zam .poz__prawa { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; text-align: left; }
+.zam .poz__prawa > span:not(.cena) { flex-basis: 100%; color: var(--linia); font-size: 14px; }
+.zam .poz__prawa > span:not(.cena) a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: var(--grafit); font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--linia); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.zam .poz__prawa > span:not(.cena) a:hover { text-decoration-color: var(--pomarancz); }
+.zam .poz .cena { text-align: right; }
+.zam .poz .cena b { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.zam .poz .cena small { color: var(--tekst-cena-brutto); font-size: 12px; font-weight: 500; }
+
+.zam .licznik { display: inline-flex; align-items: center; height: 46px; border: 1.5px solid var(--zam-obrys-pola); border-radius: 999px; background: #fff; overflow: hidden; }
+.zam .licznik button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--grafit);
+  font-size: 20px; font-weight: 600; cursor: pointer; transition: background var(--czas); }
+.zam .licznik button:hover { background: var(--beton); }
+.zam .licznik input { width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; background: none; color: var(--grafit); font: 800 16px var(--kroj); text-align: center; }
+
+/* kupon: pole na całą szerokość karty, „Zastosuj” pod nim */
+.zam__kupon { display: grid; justify-items: stretch; gap: 12px; padding: 18px; border-radius: 20px; background: #fff; }
+.zam__kupon .pole { width: 100%; }
+.zam__kupon-btn { justify-self: start; min-width: 200px; }
+.zam__kupon .kom { padding: 0; background: none; box-shadow: none; }
+
+/* zdjęcie produktu na osobie w pozycji: kadr od góry (głowa i tors), proporcja karty */
+.zam .poz__foto { display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 14px; background: var(--beton-2); }
+.zam .poz__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.zam .poz__akcje { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.zam .poz__promo { display: grid; justify-items: end; gap: 2px; margin-top: 4px; }
+.zam .poz__promo s { color: var(--szary); font-size: 13px; font-weight: 600; }
+.zam .poz__promo small { max-width: 220px; color: var(--szary); font-size: 11.5px; line-height: 1.35; }
+
+/* art. 38 u.p.k.: produkty na zamówienie (2.12: jasnopomarańczowe tło z ramką, ikona koszulki, tytuł w rzędzie z ikoną, linki ze strzałką) */
+.zam__prawo { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "ik tyt" "tekst tekst" "linki linki"; column-gap: 12px; row-gap: 8px;
+  align-items: center; padding: 16px; border: 1px solid rgb(255 69 0 / .22); border-radius: 20px; background: var(--pomarancz-tlo); color: var(--grafit);
+  font-size: 13px; line-height: 1.55; }
+.zam__prawo-ik { grid-area: ik; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.zam__prawo-ik .ik { width: 22px; height: 22px; }
+.zam__prawo-tyt { grid-area: tyt; color: var(--grafit); font-size: 15px; font-weight: 800; line-height: 1.3; }
+.zam__prawo-tekst { grid-area: tekst; color: #4a4744; }
+.zam__prawo-art { color: var(--szary); }   /* bez nowrap: przy 320 px wypychał dokument na 359 px (audyt ZEW-320-PRAWO) */
+.zam__prawo-linki { grid-area: linki; display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 10px; border-top: 1px solid rgb(255 69 0 / .18); }
+.zam__prawo a { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; color: var(--grafit); font-weight: 700; text-decoration: none; }
+.zam__prawo a .ik { width: 16px; height: 16px; color: var(--pomarancz); transition: transform .2s; }
+.zam__prawo a:hover { color: var(--pomarancz); }
+.zam__prawo a:hover .ik { transform: translateX(3px); }
+@media (min-width: 700px) { .zam__prawo { grid-template-areas: "ik tyt" ". tekst" ". linki"; column-gap: 16px; } .zam__prawo-tekst, .zam__prawo-linki { max-width: 760px; } }
+.zam__bok .zam__prawo { margin-bottom: 0; }
+
+/* karty produktów pod koszykiem (.pk ze wspolne.css), ta sama karta co na liście */
+.zam .pk__fot { background: var(--beton-2); }
+.zam .pk__tech { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 9px; border-radius: 999px; background: #fff; color: var(--grafit);
+  font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.zam .probki .wiecej { width: auto; height: 20px; padding: 0 2px; background: none; box-shadow: none; color: var(--szary); font-size: 12px; font-weight: 700; line-height: 20px; }
+
+/* ------------------------------------------------------------ podsumowanie: ciemna karta z rastrem marki */
+.zam .sumy { position: relative; overflow: hidden; padding: 24px 20px; border: 0; border-radius: var(--r-kafel);
+  background: linear-gradient(180deg, var(--grafit) 0, var(--grafit) 62%, rgb(25 25 24 / .9) 80%, rgb(25 25 24 / .72) 100%),
+    url("../hero-tla/tlo-04-t.webp") 50% 100% / 100% auto no-repeat var(--grafit);
+  color: #fff; }
+.zam .sumy__h { margin: 0 0 18px; font-size: 20px; font-weight: 800; line-height: 1.25; }
+/* każdy wiersz to div z parą dt/dd: etykieta z lewej, kwota z prawej, w jednej linii bazowej */
+.zam .sumy dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.4; }
+.zam .sumy .sumy__w { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+.zam .sumy .sumy__w dt { flex: 1 1 auto; min-width: 0; color: var(--szary-jasny); font-weight: 500; }
+.zam .sumy .sumy__w dt small { display: block; color: var(--szary-jasny); font-size: 12px; font-weight: 500; opacity: .8; }
+.zam .sumy .sumy__w dd { flex: none; margin: 0; color: #fff; font-size: inherit; font-weight: 700; text-align: right; white-space: nowrap; }
+.zam .sumy .sumy__w--cicha dd { color: var(--szary-jasny); font-weight: 600; }
+/* razem: brutto wyróżnione, netto pod nim, rabat ilościowy jako podpis (nie w działaniu; audyt ZEW-SUMA-RABAT) */
+.zam .sumy__razem { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .16); }
+.zam .sumy__razem dl { gap: 4px; }
+.zam .sumy .sumy__w--brutto dt { color: #fff; font-size: 16px; font-weight: 800; }
+.zam .sumy .sumy__w--brutto dd { color: var(--pomarancz); font-size: 28px; font-weight: 800; line-height: 1.1; }
+.zam .sumy .sumy__w--netto dt, .zam .sumy .sumy__w--netto dd { color: var(--szary-jasny); font-size: 14px; font-weight: 600; }
+.zam .sumy__rabat { margin-top: 8px; color: #fff; font-size: 13px; font-weight: 600; }
+.zam .sumy__rabat span { color: var(--pomarancz); font-weight: 800; white-space: nowrap; }
+/* kod rabatowy w podsumowaniu: pole i przycisk widoczne od razu, etykieta nad nimi (Grzegorz 2.12: „dodaj pole widoczne”) */
+.zam .sumy__kupon { margin-top: 14px; }
+.zam .sumy__kupon-et { display: block; margin-bottom: 8px; color: #fff; font-size: 14px; font-weight: 700; }
+.zam .sumy__kupon-rzad { display: flex; gap: 8px; margin: 4px 0 6px; }
+.zam .sumy__kupon-rzad input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 1.5px solid rgb(255 255 255 / .4); border-radius: var(--zam-r-pola);
+  background: rgb(255 255 255 / .06); color: #fff; font: 600 15px var(--kroj); }
+.zam .sumy__kupon-rzad input::placeholder { color: var(--szary-jasny); }
+.zam .sumy__kupon-rzad input:focus { border-color: var(--pomarancz); outline: 0; box-shadow: 0 0 0 3px rgb(252 76 2 / .3); }
+.zam .sumy .sumy__kupon-rzad .btn { flex: none; width: auto; min-height: 48px; margin: 0; padding: 0 18px; }
+.zam .sumy__kupon .kom { margin: 6px 0; padding: 10px 12px; font-size: 13px; }
+.zam .sumy__kupon-usun { margin-left: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.zam .sumy .btn { margin-top: 22px; }
+.zam .sumy .btn[disabled] { margin-top: 10px; background: rgb(255 255 255 / .1); border-color: transparent; color: #B4B3AD; }
+.zam .sumy .btn--2 { border-color: rgb(255 255 255 / .7); color: #fff; }
+.zam .sumy .btn--2:hover { background: #fff; border-color: #fff; color: var(--grafit); }
+.zam .sumy .maly { color: var(--szary-jasny); }
+.zam .sumy__ponizej { margin-top: 22px; }
+.zam .sumy__opis { margin-top: 14px; }
+/* czas projektu: jaśniejsza pigułka, pomarańczowe koło z białą ikoną (Grzegorz 2.12: „popraw widoczność”) */
+.zam .zam__czas { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px 10px 10px;
+  border-radius: 14px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: #fff;
+  font-size: 14px; font-weight: 700; line-height: 1.4; text-align: left; }
+.zam__czas-ik { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.zam__czas-ik .ik { width: 18px; height: 18px; }
+.zam .sumy__opis + .zam__czas { margin-top: 10px; }
+
+/* ------------------------------------------------------------ sekcje pod koszykiem: nagłówek jak na stronie głównej */
+.zam__sekcja { padding: 34px 0 8px; }
+.zam__sgora { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 22px; }
+.zam__h2 { font-size: var(--t-sekcja-m); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.zam__h2 em { color: var(--pomarancz); font-style: normal; }
+/* przycisk w nagłówku sekcji: te same miary co .p__gora .przycisk na głównej (glowna.css nie jest ładowany na podstronach) */
+.zam__sgora .przycisk { min-height: 44px; padding: 0 16px; font-size: 13px; }
+.zam__pk { margin: 0; }
+
+/* rząd kół kategorii (jak K11 na głównej) */
+.zk { display: grid; grid-auto-flow: column; grid-auto-columns: 96px; gap: 14px; margin: 0 calc(-1 * var(--bok-m)); padding: 4px var(--bok-m) 8px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bok-m); scrollbar-width: none; }
+.zk::-webkit-scrollbar { display: none; }
+.zk li { scroll-snap-align: start; }
+.zk__poz { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.zk__kolo { position: relative; display: block; width: 96px; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: box-shadow var(--czas); }
+.zk__kolo img { position: absolute; left: 21%; top: 21%; width: 58%; height: 58%; object-fit: contain; transition: transform .3s; }
+.zk__poz:hover .zk__kolo { box-shadow: inset 0 0 0 4px var(--pomarancz); }
+.zk__poz:hover .zk__kolo img { transform: scale(1.06); }
+.zk__nazwa { display: block; margin-top: 10px; font-size: 13px; font-weight: 800; line-height: 1.25; }
+
+/* ------------------------------------------------------------ ciemne karty z rastrem: pusty koszyk, otwarcie potwierdzenia */
+.zam__pusty, .zam__hero { position: relative; overflow: hidden; padding: 28px 20px 30px; border-radius: var(--r-kafel); background: var(--grafit); color: #fff; }
+.zam__tlo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 85% 100%; }
+.zam__welon { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(25 25 24 / .9) 0, rgb(25 25 24 / .82) 55%, rgb(25 25 24 / .35) 100%); }
+.zam__pusty-t, .zam__hero-t { position: relative; z-index: 1; display: grid; justify-items: start; gap: 18px; }
+.zam__kolko { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.zam__kolko .ik { width: 32px; height: 32px; }
+.zam__pusty-h { font-size: clamp(24px, 6.4vw, 30px); font-weight: 800; line-height: 1.2; }
+.zam__pusty .kom { width: 100%; }
+.zam__pusty .btn, .zam__hero .btn { width: 100%; }
+
+.zam__hero { margin-bottom: 16px; }
+.zam__hero p { max-width: 640px; color: #E6E5E1; font-size: 16px; line-height: 1.55; font-weight: 500; }
+.zam__hero--blad .zam__kolko { background: var(--blad); }
+.zam__hero .kom { width: 100%; max-width: 720px; }
+.zam__hero-przyciski { display: grid; gap: 10px; width: 100%; }
+.zam__hero .btn--2 { border-color: rgb(255 255 255 / .7); color: #fff; }
+.zam__hero .btn--2:hover { background: #fff; border-color: #fff; color: var(--grafit); }
+.zam .zam__przelew { width: 100%; max-width: 560px; background: rgb(255 255 255 / .08); color: #fff; }
+.zam .zam__przelew h3 { font-size: 16px; font-weight: 800; }
+.zam__hero .zam__przelew { border: 1px solid rgb(255 255 255 / .16); }
+
+/* co dalej: kroki jak „Jak zamawiać” */
+.zam__dalej { display: grid; gap: 18px; }
+.zam__kroki { position: relative; display: grid; gap: 14px; }
+.zam__kroki::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 3px; border-radius: 2px; background: var(--beton); }
+.zam__kroki li { position: relative; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; }
+.zam__knr { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--pomarancz); color: #fff; font-size: 19px; font-weight: 800; }
+.zam__kt { font-size: 15px; font-weight: 600; line-height: 1.45; }
+
+/* ------------------------------------------------------------ formularz zamówienia */
+.zam__bledy { margin-bottom: 16px; }
+.zam .zam__sek { display: flex; flex-direction: column; gap: 16px; min-width: 0; margin: 0; padding: 22px 18px 24px; border: 0; border-radius: var(--r-kafel); background: #fff; }
+.zam .zam__sek > legend { float: left; width: 100%; margin: 0; padding: 0; }
+.zam__leg { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; line-height: 1.25; }
+.zam__nr { display: grid; place-items: center; flex: none; width: var(--zam-nr); height: var(--zam-nr); border-radius: 6px; background: var(--pomarancz); color: #fff;
+  font-size: 19px; font-weight: 800; }
+.zam .zam__sek .maly { color: var(--szary); font-size: 14px; line-height: 1.5; }
+.zam .siatka.s2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+.zam .pole { gap: 7px; }
+.zam .pole label { color: var(--grafit); font-size: 13px; font-weight: 700; }
+.zam .pole input, .zam .pole textarea { min-height: var(--zam-pole-h); padding: 12px 16px; border: 1.5px solid var(--zam-obrys-pola); border-radius: var(--zam-r-pola);
+  background: #fff; color: var(--grafit); font: 500 15px/1.4 var(--kroj); transition: border-color var(--czas), box-shadow var(--czas); }
+.zam .pole textarea { min-height: 112px; }
+.zam .pole input:hover, .zam .pole textarea:hover { border-color: var(--grafit); }
+.zam .pole input:focus, .zam .pole textarea:focus, .zam .pole input:focus-visible, .zam .pole textarea:focus-visible {
+  border-color: var(--pomarancz); outline: 0; box-shadow: 0 0 0 3px rgb(252 76 2 / .24); }
+.zam .pole__blad { font-size: 13px; font-weight: 600; }
+
+/* pola wyboru: kwadrat 22 px, zaznaczony pomarańczowy z białym ptaszkiem */
+.zam .wybor { align-items: flex-start; gap: 12px; min-height: 44px; padding: 8px 0; color: var(--grafit); font-size: 14px; font-weight: 500; line-height: 1.5; cursor: pointer; }
+.zam .wybor input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--zam-obrys-pola);
+  border-radius: 6px; background: #fff center / 14px no-repeat; cursor: pointer; transition: background-color var(--czas), border-color var(--czas); }
+.zam .wybor input[type="checkbox"]:hover { border-color: var(--grafit); }
+.zam .wybor input[type="checkbox"]:checked { border-color: var(--pomarancz); background-color: var(--pomarancz);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.zam .wybor input[type="checkbox"]:focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 2px; }
+.zam .wybor a { display: inline; margin: 0; padding: 0; }
+.zam__zgody { display: grid; gap: 2px; padding: 4px 0; border-top: 1px solid var(--linia-jasna); border-bottom: 1px solid var(--linia-jasna); }
+.zam__wym, .zam__wymagane > span { color: var(--blad); font-weight: 800; }
+.zam .zam__sek .zam__wymagane { margin-top: -6px; font-size: 13px; }
+.zam .zam__sek .zam__rodo { padding: 14px 16px; border-radius: 14px; background: var(--beton-2); font-size: 12.5px; line-height: 1.55; }
+.zam .zam__rodo a { color: var(--grafit); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.zam [hidden] { display: none !important; }
+.zam .zam__pole-zle input { border-color: var(--blad); border-width: 2px; }
+.zam .zam__blad-js { color: var(--blad); font-size: 13px; font-weight: 600; }
+.zam .zam__blad-js:empty { display: none; }
+
+/* firma albo osoba prywatna: przełącznik w pigułce */
+.zam__seg { display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 999px; background: var(--beton); }
+.zam__seg .opcja { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 22px; border: 0; border-radius: 999px; background: none;
+  color: var(--grafit); font: 700 14px var(--kroj); cursor: pointer; transition: background var(--czas), color var(--czas); }
+.zam__seg .opcja:hover { background: #fff; }
+.zam__seg .opcja--wybrana, .zam__seg .opcja--wybrana:hover { border: 0; background: var(--grafit); color: #fff; }
+
+/* dostawa i płatność: karty z kółkiem wyboru */
+.zam__opcje { display: grid; gap: 10px; }
+.zam .zam__opcje .opcja { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; margin: 0; padding: 10px 18px 10px 52px;
+  border: 2px solid var(--linia); border-radius: 16px; background: #fff; color: var(--grafit); font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: border-color var(--czas), background var(--czas); }
+.zam .zam__opcje .opcja::after { content: ""; position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border: 2px solid var(--zam-obrys-pola);
+  border-radius: 50%; background: #fff; box-sizing: border-box; transition: border var(--czas); pointer-events: none; }
+/* prawdziwy input[type=radio] pod kaflem (niewidoczny, ale w kolejności Tab i strzałek); kafel to jego etykieta */
+.zam .zam__opcje .opcja input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.zam .zam__opcje .opcja:hover { border-color: var(--zam-obrys-pola); }
+.zam .zam__opcje .opcja:has(input:checked), .zam .zam__opcje .opcja:has(input:checked):hover { border-color: var(--pomarancz); background: var(--pomarancz-tlo); }
+.zam .zam__opcje .opcja:has(input:checked)::after { border: 7px solid var(--pomarancz); }
+.zam .zam__opcje .opcja:has(input:focus-visible) { outline: 3px solid var(--pomarancz); outline-offset: 2px; }
+.zam__opik { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--beton-2); color: var(--grafit); }
+.zam .opcja:has(input:checked) .zam__opik { background: #fff; }
+.zam__opik .ik { width: 26px; height: 26px; }
+.zam__opt { flex: 1; }
+
+/* twoje zamówienie: pozycje w skrócie */
+.zam__zam { display: grid; gap: 4px; }
+.zam__zam .poz { grid-template-columns: 64px minmax(0, 1fr); gap: 10px 14px; padding: 14px 0; }
+.zam__zam .poz__foto { border-radius: 12px; }
+.zam__zam .poz h3 { font-size: 15px; }
+.zam__zam .poz dl { margin-top: 6px; font-size: 12px; }
+.zam__zam .poz__prawa { grid-column: 2; justify-content: flex-start; }
+.zam__zam .poz .cena { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; text-align: left; }
+.zam__zam .poz .cena b { font-size: 17px; }
+
+/* ------------------------------------------------------------ uproszczony nagłówek i skrócona stopka */
+.zam .nagl--prosty { position: relative; z-index: 20; border: 0; border-top: 4px solid var(--pomarancz); background: var(--grafit); color: #fff; }
+.zam .nagl--prosty .nagl__g { display: flex; align-items: center; gap: 12px; min-height: var(--h-menu-m); }
+.zam .nagl--prosty .logo { display: block; flex: none; width: 120px; height: 40px;
+  background: url("../logo/koszulka-fachowca-pionowe-biale.svg") 0 50% / contain no-repeat; }
+.zam .nagl--prosty .logo img { width: 100%; height: 100%; opacity: 0; }   /* plik poziomy kolorowy zostaje dla czytników, widać pionowe białe */
+.zam .nagl--prosty .nagl__akcje { display: flex; align-items: center; gap: 4px; max-width: none; margin-left: auto; font-size: 14px; font-weight: 600; text-align: left; }
+.zam__pomoc { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.zam__pomoc-ik { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.zam__pomoc-ik .ik { width: 20px; height: 20px; }
+.zam__pomoc-t { display: none; }
+.zam__wstecz { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 12px; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+.zam__wstecz .ik { width: 16px; height: 16px; color: var(--pomarancz); transition: transform var(--czas); }
+.zam__wstecz:hover span { text-decoration: underline; text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.zam__wstecz:hover .ik { transform: translateX(-3px); }
+
+.zam .stopka--krotka { margin: 0; padding: 26px 0; border: 0; background: var(--grafit); color: var(--szary-jasny); font-size: 14px; line-height: 1.5; }
+.zam .stopka--krotka .rzad { flex-direction: column; align-items: flex-start; gap: 6px; }
+.zam .stopka--krotka span:first-child { color: #fff; font-weight: 700; }
+.zam .stopka--krotka a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: #fff; font-weight: 600; text-decoration: none; }
+.zam .stopka--krotka a:hover { color: var(--pomarancz); }
+
+/* ------------------------------------------------------------ tablet */
+@media (min-width: 700px) {
+  .zam .siatka.s2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  .zam .zam__sek { padding: 28px 28px 30px; }
+  .zam__lista { padding: 4px 26px; }
+  .zam .poz { grid-template-columns: 112px minmax(0, 1fr) auto; gap: 20px; padding: 22px 0; }
+  .zam .poz__prawa { grid-column: auto; flex-direction: column; align-items: flex-end; text-align: right; }
+  .zam .poz__prawa > span:not(.cena) { flex-basis: auto; }
+  .zam__zam .poz { grid-template-columns: 64px minmax(0, 1fr); }
+  .zam__zam .poz__prawa { grid-column: 2; align-items: flex-start; text-align: left; }
+  .zam__kupon { padding: 20px 26px; }
+  .zam__pusty, .zam__hero { padding: 44px 44px 46px; }
+  .zam__welon { background: linear-gradient(90deg, rgb(25 25 24 / .96) 0, rgb(25 25 24 / .9) 42%, rgb(25 25 24 / .35) 75%, rgb(25 25 24 / .1) 100%); }
+  .zam__pusty-t, .zam__hero-t { max-width: 560px; }
+  .zam__pusty .btn, .zam__hero .btn { width: auto; }
+  .zam__hero-przyciski { display: flex; flex-wrap: wrap; width: auto; }
+  .zam__kroki { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .zam__kroki::before { left: 20px; right: 20px; top: 19px; bottom: auto; width: auto; height: 3px; }
+  .zam__kroki li { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 12px; }
+  .zam .nagl--prosty .logo { width: 132px; height: 44px; }
+  .zam__pomoc-t { display: grid; line-height: 1.25; }
+  .zam__pomoc-t small { color: var(--szary-jasny); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .zam__pomoc-t b { font-size: 16px; font-weight: 800; }
+  .zam__wstecz { margin-left: 18px; padding-left: 20px; border-left: 1px solid rgb(255 255 255 / .16); font-size: 14px; }
+  .zam .stopka--krotka .rzad { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+}
+
+/* ------------------------------------------------------------ komputer: wymiary z siatki strony głównej */
+@media (min-width: 1100px) {
+  .zam .zam__main > .w, .zam .nagl--prosty > .w, .zam .stopka--krotka > .w { width: calc(1320 * var(--u)); }
+  .zam .zam__main { padding-bottom: calc(var(--odstep-sekcji) * var(--u)); }
+  .zam__gora { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px;
+    padding: calc(36 * var(--u)) 0 calc(var(--zam-odstep) * var(--u)); }
+  .zam__gora:has(> :only-child) { padding-bottom: calc(20 * var(--u)); }
+  .zam__h1 { font-size: calc(var(--zam-h1) * var(--u)); line-height: calc(var(--zam-h1-lh) * var(--u)); }
+  .zam__gora > .kroki-pas { grid-column: 2; grid-row: 1; font-size: 14px; }
+  .zam__gora > .zam__h1 { grid-column: 1; grid-row: 1; }
+  .zam .kroki-pas li + li::before { margin: 0 18px; font-size: 20px; }
+  .zam .kroki-pas__nr { width: 34px; height: 34px; font-size: 14px; }
+  .zam__uklad { grid-template-columns: minmax(0, 1fr) calc(var(--zam-bok) * var(--u)); gap: calc(var(--zam-odstep) * var(--u)); }
+  .zam__kol, .zam__bok { gap: calc(20 * var(--u)); }
+  .zam__bok { position: sticky; top: 24px; align-self: start; }
+  /* zamówienie: kolumna z pozycjami jest wyższa niż ekran, więc przykleja się samo podsumowanie z przyciskiem */
+  .zam--zamowienie .zam__bok { position: static; align-self: stretch; align-content: start; }
+  .zam--zamowienie .zam__bok > .sumy { position: sticky; top: 24px; }
+  .zam .karta { padding: calc(28 * var(--u)) calc(var(--zam-karta) * var(--u)); border-radius: calc(24 * var(--u)); }
+  .zam__kh { font-size: calc(22 * var(--u)); line-height: calc(28 * var(--u)); }
+  .zam .kom { padding: calc(14 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); font-size: 15px; }
+
+  .zam__lista { padding: calc(4 * var(--u)) calc(var(--zam-karta) * var(--u)); border-radius: calc(24 * var(--u)); }
+  .zam .poz { grid-template-columns: calc(var(--zam-miniatura) * var(--u)) minmax(0, 1fr) auto; gap: calc(24 * var(--u)); padding: calc(26 * var(--u)) 0; }
+  .zam .poz h3 { font-size: calc(18 * var(--u)); line-height: calc(24 * var(--u)); }
+  .zam .poz dl { font-size: 14px; }
+  .zam .poz .cena b { font-size: calc(22 * var(--u)); }
+  .zam__zam .poz { grid-template-columns: calc(72 * var(--u)) minmax(0, 1fr); gap: calc(10 * var(--u)) calc(16 * var(--u)); padding: calc(16 * var(--u)) 0; }
+  .zam__zam .poz h3 { font-size: 15px; line-height: 1.3; }
+  .zam__zam .poz dl { font-size: 13px; }
+  .zam__zam .poz .cena b { font-size: calc(18 * var(--u)); }
+  .zam__kupon { padding: calc(22 * var(--u)) calc(var(--zam-karta) * var(--u)); border-radius: calc(24 * var(--u)); }
+  .zam__kupon-btn { min-width: calc(220 * var(--u)); }
+  .zam__prawo { padding: calc(22 * var(--u)) calc(var(--zam-karta) * var(--u)); border-radius: calc(24 * var(--u)); }
+  .zam__bok .zam__prawo { padding: calc(20 * var(--u)) calc(22 * var(--u)); }
+
+  .zam .sumy { padding: calc(var(--zam-karta) * var(--u)); border-radius: calc(24 * var(--u)); }
+  .zam .sumy__h { margin-bottom: calc(22 * var(--u)); font-size: calc(22 * var(--u)); }
+  .zam .sumy dl { gap: calc(12 * var(--u)) 16px; font-size: 15px; }
+  .zam .sumy .sumy__w--brutto dd { font-size: calc(32 * var(--u)); }
+  .zam .sumy .btn { margin-top: calc(26 * var(--u)); }
+
+  .zam__sekcja { padding: calc(var(--odstep-sekcji) * var(--u)) 0 0; }
+  .zam__sgora { flex-wrap: nowrap; margin-bottom: calc(32 * var(--u)); }
+  .zam__h2 { font-size: calc(var(--t-sekcja) * var(--u)); line-height: calc(var(--t-sekcja-lh) * var(--u)); }
+  .zam__sgora .przycisk { min-height: 0; }
+  .zam .przycisk { height: calc(var(--przycisk-h) * var(--u)); min-height: 40px; padding: 0 calc(var(--przycisk-px) * var(--u));
+    font-size: max(12px, calc(var(--przycisk-t) * var(--u))); letter-spacing: .1em; }
+  .zam__pk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(24 * var(--u)); }
+
+  .zk { display: flex; justify-content: space-between; margin: 0; padding: 0; overflow: visible; }
+  .zk li { width: calc(140 * var(--u)); }
+  .zk__poz { width: 100%; }
+  .zk__kolo { width: 100%; }
+  .zk__poz:hover .zk__kolo { box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--pomarancz); }
+  .zk__nazwa { width: calc(160 * var(--u)); margin-top: calc(18 * var(--u)); font-size: max(13px, calc(17 * var(--u))); line-height: calc(22 * var(--u)); }
+
+  .zam__pusty, .zam__hero { padding: calc(56 * var(--u)) calc(64 * var(--u)); border-radius: calc(32 * var(--u)); }
+  .zam__pusty { min-height: calc(400 * var(--u)); display: flex; align-items: center; }
+  .zam__hero { margin-bottom: calc(var(--zam-odstep) * var(--u)); }
+  .zam__tlo { object-position: 100% 100%; }
+  .zam__pusty-t, .zam__hero-t { max-width: calc(680 * var(--u)); gap: calc(22 * var(--u)); }
+  .zam__kolko { width: calc(76 * var(--u)); height: calc(76 * var(--u)); }
+  .zam__kolko .ik { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  .zam__pusty-h { font-size: calc(var(--zam-h1) * var(--u)); line-height: calc(var(--zam-h1-lh) * var(--u)); }
+  .zam__hero p { font-size: calc(18 * var(--u)); line-height: calc(28 * var(--u)); }
+  .zam__kt { font-size: 15px; }
+
+  .zam .zam__sek { gap: calc(20 * var(--u)); padding: calc(var(--zam-karta) * var(--u)) calc(36 * var(--u)) calc(36 * var(--u)); border-radius: calc(24 * var(--u)); }
+  .zam__leg { gap: calc(16 * var(--u)); font-size: calc(22 * var(--u)); line-height: calc(28 * var(--u)); }
+  .zam__opcje { grid-template-columns: repeat(auto-fit, minmax(calc(240 * var(--u)), 1fr)); gap: calc(14 * var(--u)); }
+
+  .zam .nagl--prosty .nagl__g { min-height: max(64px, calc(84 * var(--u))); }
+  .zam .nagl--prosty .logo { width: calc(162 * var(--u)); height: calc(54 * var(--u)); }
+  .zam .stopka--krotka { padding: calc(28 * var(--u)) 0; }
+}
+
+/* koszyk: Usuń jako przycisk, pasek „Cofnij” w miejscu usuniętej pozycji (audyt ZEW-KOSZYK-ILOSC) */
+.zam .poz__usun { padding: 0; border: 0; background: none; color: var(--szary); font: inherit; font-weight: 700; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; min-height: 24px; }
+.zam .poz__usun:hover { color: var(--blad); }
+.poz-cofnij { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 18px;
+  border-radius: 16px; background: var(--beton-2); color: var(--grafit); font-size: 14px; line-height: 1.45; }
+.poz-cofnij__b { min-height: 40px; padding: 0 18px; border: 1.5px solid var(--grafit); border-radius: 999px; background: #fff; color: var(--grafit);
+  font: 700 14px var(--kroj); cursor: pointer; }
+.poz-cofnij__b:hover { background: var(--grafit); color: #fff; }
+.zam .licznik button:disabled { opacity: .35; cursor: default; }
+
+/* potwierdzenie: gość dostaje status e-mailem, konto zakłada samym hasłem (audyt ZEW-POTW-GOSC) */
+.zam__gosc { display: grid; gap: 12px; margin-top: 16px; }
+.zam__gosc p { color: var(--grafit); font-size: 14px; line-height: 1.55; }
+.zam__gosc .maly { color: var(--szary); font-size: 13px; }
+.zam__gosc .btn { width: 100%; margin-top: 4px; }

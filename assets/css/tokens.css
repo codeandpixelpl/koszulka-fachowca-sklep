@@ -1,0 +1,167 @@
+/* Tokeny marki Koszulka Fachowca. Źródło: księga znaku, wersja 2 logo (30.11.2026).
+   W etapie 5 ten plik przechodzi do 04 - Styleguide i tam staje się źródłem prawdy. */
+:root{
+  /* kolory marki */
+  --pomarancz:#FC4C02;
+  --pomarancz-jasny:#FF6A2B;      /* hover przycisku głównego */
+  --pomarancz-tlo:#FFF1EA;
+  --grafit:#191918;
+  --grafit-2:#2B2B29;
+  --biel:#FFFFFF;
+  --beton:#F0F0F0;
+  --beton-2:#F6F5F2;
+  /* pomocnicze */
+  --linia:#D8D5CE;
+  --szary:#63625D;                /* tekst drugorzędny: 5,9:1 na bieli, 5,0:1 na betonie */
+  --szary-jasny:#C9C8C2;          /* tekst na graficie */
+  --ok:#1E7B4C; --ok-tlo:#E8F4EC;
+  --blad:#B3261E; --blad-tlo:#FDECEA;
+  --brak:#7A4A00; --brak-tlo:#FFF6DA; --brak-linia:#D9A400;
+  /* typografia */
+  --kroj:'Montserrat',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  /* kształt */
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:24px;
+  --cien:0 10px 30px rgba(25,25,24,.10);
+  /* aliasy warstwy układu (nazwy z wireframe'u) */
+  --tlo:var(--biel); --blok:var(--beton); --obrys:var(--linia); --tekst:var(--grafit);
+  --drugi:var(--szary); --bialy:var(--biel); --ciemny:var(--grafit);
+}
+
+/* Tokeny z komponentów strony głównej w Figmie (2.12.2026, sekcja Komponenty 86:14595).
+   Wspólne dla strony głównej (glowna.css) i podstron. Wartości w px dla szerokości 1440; na stronie
+   rozmiary sekcji skaluje --u (1px przy 1440, mniej na węższych ekranach), teksty mają dolny próg. */
+:root{
+  /* siatka */
+  --kontener:1320px;                /* szerokość treści, karty sekcji */
+  --bok-d:60px;                     /* margines boczny na komputerze */
+  --bok-m:16px;                     /* margines boczny na telefonie */
+  --sekcja-d:40px;                  /* odstęp karty sekcji od krawędzi sekcji (branże, stopka, jak zamawiać) */
+  --sekcja-m:12px;
+  --u:calc(min(100vw, 1440px) / 1440);
+  /* kolory dodatkowe z komponentów */
+  --tekst-cena-brutto:#4A4945;      /* cena brutto pod ceną netto */
+  --obrys-probki:#BDBAB3;           /* obrys białej próbki koloru */
+  --linia-jasna:#E4E1DA;            /* linie w panelu menu na telefonie */
+  --szklo:rgb(255 255 255 / .86);   /* kafle branż na tle, z rozmyciem */
+  --szklo-rozmycie:blur(50px);
+  --panel-ciemny:rgb(43 43 41 / .82);   /* panel kontaktu w ciemnej stopce */
+  --panel-jasny:rgb(255 255 255 / .82);
+  --obrys-bialy-36:rgb(255 255 255 / .36);  /* przycisk w hero */
+  --obrys-bialy-70:rgb(255 255 255 / .70);  /* przycisk w bloku logo */
+  /* typografia: [rozmiar/interlinia] z komponentów */
+  --kroj-akcent:'KF Brusher','Brush Script MT',cursive;   /* „nadrukiem” w hero, Brusher z Maca (licencja webowa do sprawdzenia) */
+  --t-hero:65px; --t-hero-lh:71px;          /* H1 hero, ExtraBold, -1px */
+  --t-h-duzy:76px; --t-h-duzy-lh:92px;      /* „Jak zamawiać” */
+  --t-h-kat:66px; --t-h-kat-lh:80px;        /* „Kategorie produktów” */
+  --t-h-sekcja:56px; --t-h-sekcja-lh:64px;  /* „Odzież dla branży” */
+  --t-h-blok:52px; --t-h-blok-lh:60px;      /* „darmowe logo dla wielu branż” */
+  --t-h2:48px; --t-h2-lh:56px;              /* „Polecane produkty” */
+  /* nagłówek sekcji, jeden dla całej strony i podstron (Grzegorz 2.12: „nagłówki za duże”); wartości przy szerokości 1440 */
+  --t-sekcja:38; --t-sekcja-lh:46;          /* liczby bez jednostki, mnożone przez --u */
+  --t-sekcja-m:clamp(26px, 6.8vw, 32px);    /* telefon */
+  /* rytm strony (Grzegorz 2.12: „odstępy trochę mniejsze między sekcjami”), liczby mnożone przez --u */
+  --odstep-sekcji:48;                       /* góra i dół sekcji bez karty (polecane); siatka 8 */
+  --odstep-karty:24;                        /* góra i dół sekcji z kartą (jak zamawiać, branże, logo, stopka) */
+  --przycisk-h:46; --przycisk-t:14; --przycisk-px:26;   /* przycisk obok nagłówka sekcji */
+  /* hierarchia karty produktu (2.12.2026, Grzegorz: „dopracuj hierarchię tekstów … ceny, nagłówki, zdjęcia”). Zasady z badań Baymard:
+     cena zawsze widoczna i najmocniejsza w karcie, cena drugiego rzędu jej nie konkuruje, nazwa słabsza od ceny,
+     te same elementy w tym samym miejscu każdej karty (nazwa przycięta do 2 wierszy, ceny w jednej linii w rzędzie).
+     Trzy grubości na stronie: 800 nagłówki i ceny, 600 etykiety, 500 nazwy i tekst pomocniczy. Liczby mnożone przez --u od 1100 px. */
+  --t-nazwa:15; --t-nazwa-lh:20;            /* nazwa produktu, 500 */
+  --t-cena:19; --t-cena-lh:24;              /* cena netto, 800; „od” i „netto” mniejsze, 500 */
+  --t-cena-2:13; --t-cena-2-lh:18;          /* cena brutto, 500, szara */
+  --t-etykieta:13; --t-etykieta-lh:18;      /* podpisy kół kategorii, małe etykiety, 600–700 */
+  --t-wyr:26; --t-wyr-lh:32;                /* nazwa w wyróżnionej karcie, 700 */
+  --t-wyr-cena:28; --t-wyr-cena-lh:34;      /* cena w wyróżnionej karcie, 800 */
+  --w-naglowek:800; --w-etykieta:600; --w-tekst:500;
+  --t-karta:22px; --t-karta-lh:28px;        /* nazwa branży, cena netto w karcie */
+  --t-produkt:18px; --t-produkt-lh:23px;    /* nazwa produktu */
+  --t-menu:15px; --t-menu-lh:21px;          /* menu, Medium */
+  --t-pasek:13px; --t-pasek-lh:18px;        /* pomarańczowy pasek u góry, SemiBold */
+  --t-etykieta:13px;                        /* etykiety w stopce, Bold, rozstrzelenie 4% */
+  --ls-przycisk:.12em;                      /* przyciski obrysowane z wersalikami */
+  /* kształt */
+  --r-sekcja:32px;      /* karta sekcji: branże, jak zamawiać, logo, stopka */
+  --r-hero:40px;        /* hero na pełną szerokość (wersja karty: 36,67) */
+  --r-kafel:24px;       /* karta kategorii, informacje w „Jak zamawiać” */
+  --r-branza:20px;      /* kafel branży, panel kontaktu */
+  --r-foto:16px;        /* zdjęcie produktu, karta mega menu */
+  --r-pigulka:999px;    /* pole szukania */
+  --cien-karta:0 8px 20px rgb(0 0 0 / .30);         /* karta logo w karuzeli */
+  --cien-panel:0 16px 32px rgb(25 25 24 / .12);     /* mega menu */
+  --cien-kolko:0 4px 12px rgb(0 0 0 / .35);         /* pomarańczowe strzałki karuzeli */
+  /* wysokości */
+  --h-pasek:40px; --h-menu:88px; --h-menu-m:64px;
+  --h-przycisk:54px; --h-pole:44px;
+  --czas:.2s;
+}
+
+/* ===== Tokeny podstron (2.12.2026), każdy blok prowadzi jedna sesja; dopisuj tylko w swoim bloku ===== */
+:root {
+  /* --- sklep: lista, brak wyników, karta produktu (sklep.css) --- */
+  /* liczby bez jednostki mnożone przez --u (od 1100 px), jak --t-sekcja */
+  --t-strona:44; --t-strona-lh:52;              /* H1 podstrony w ciemnej karcie („Sklep”, „Brak produktów…”) */
+  --t-strona-m:clamp(28px, 7.6vw, 34px);
+  --t-produkt-h1:36; --t-produkt-h1-lh:44;      /* nazwa produktu na karcie produktu */
+  --t-produkt-h1-m:clamp(24px, 6.6vw, 30px);
+  --t-cena-duza:34; --t-cena-duza-lh:40;        /* cena netto na karcie produktu */
+  --sk-filtry:280;                              /* kolumna filtrów na liście */
+  --sk-galeria:620;                             /* kolumna zdjęć na karcie produktu */
+  --sk-kolo:104;                                /* koło kategorii w ciemnej karcie listy */
+  --sk-kolo-m:76px;
+  --r-pole:12px;                                /* pole, przycisk, licznik, próg rabatowy */
+  --r-maly:10px;                                /* przycisk rozmiaru, miniatura */
+  --sk-welon-d:linear-gradient(90deg, rgb(25 25 24) 0, rgb(25 25 24) 42%, rgb(25 25 24 / .4) 78%, rgb(25 25 24 / .1) 100%);
+  --sk-welon-m:linear-gradient(180deg, rgb(25 25 24 / .72) 0, rgb(25 25 24 / .94) 55%, rgb(25 25 24 / .97) 100%);
+  --sk-obrys-pola:#BDBAB3;                      /* obrys pola wyboru i pola tekstowego na białej karcie */
+  --sk-tlo-zdjecia:#D6D6D4;                     /* tło pod zdjęciem na osobie, jak tło studia na zdjęciach */
+  --cien-pasek:0 -8px 24px rgb(25 25 24 / .12); /* dolny pasek na telefonie */
+  --sk-welon-suma:linear-gradient(90deg, rgb(25 25 24) 0, rgb(25 25 24) 52%, rgb(25 25 24 / .72) 82%, rgb(25 25 24 / .5) 100%);  /* podsumowanie: tekst na całej szerokości */
+  --sk-omnibus:12; --sk-omnibus-m:11px;         /* „Najniższa cena z 30 dni przed obniżką” na karcie .pk */
+  --sk-haft:#C93C00;                             /* ikona haftu w tagu techniki (obrys tagu: --pomarancz) */
+  /* --- koniec sklep --- */
+  /* --- zamówienie: koszyk, pusty koszyk, zamówienie, potwierdzenie (zamowienie.css) --- */
+  --zam-h1:44; --zam-h1-lh:52;               /* tytuł widoku (Koszyk, Zamówienie); liczby mnożone przez --u, od 1100 px */
+  --zam-h1-m:clamp(30px, 8.2vw, 36px);       /* tytuł widoku na telefonie */
+  --zam-bok:420;                             /* szerokość kolumny podsumowania */
+  --zam-odstep:28;                           /* odstęp między kolumnami i kartami */
+  --zam-karta:32;                            /* wewnętrzny margines karty */
+  --zam-miniatura:112;                       /* miniatura pozycji w koszyku */
+  --zam-pole-h:52px;                         /* pole formularza */
+  --zam-kolko:36px;                          /* ikona w kółku przy komunikacie */
+  --zam-nr:36px;                             /* numer sekcji formularza i kroku */
+  --zam-obrys-pola:#8F8C85;                  /* obrys pola i pola wyboru: 3,4:1 na bieli (WCAG 1.4.11) */
+  --zam-r-pola:12px;                         /* zaokrąglenie pól, opcji i przycisków */
+  /* --- koniec zamówienie --- */
+  /* --- konto: logowanie, konto-* (konto.css) --- */
+  /* liczby bez jednostki mnoży --u (od 1100 px), wartości z px działają na każdej szerokości */
+  --kt-h1:44; --kt-h1-lh:52;                /* tytuł widoku w ciemnej karcie, o stopień większy od --t-sekcja */
+  --kt-h1-m:clamp(28px, 7.6vw, 34px);       /* telefon */
+  --kt-glowa-py:40; --kt-glowa-px:56;       /* wnętrze ciemnej karty z tytułem i menu konta */
+  --kt-karta-r:24; --kt-karta-p:32;         /* biała karta treści (jak karta kategorii, --r-kafel) */
+  --kt-karta-r-m:18px; --kt-karta-p-m:20px;
+  --kt-odstep:24;                           /* między kartami treści, jak --odstep-karty */
+  --kt-menu-h:52;                           /* pigułka menu konta */
+  --kt-log-panel:540;                      /* wysokość panelu ze zdjęciem przy logowaniu */
+  --kt-log-karta:546;                       /* szerokość karty formularza logowania */
+  --kt-sek-tyt:300;                         /* kolumna tytułu sekcji w „Dane i adresy” */
+  --kt-pole-h:52px; --kt-pole-r:12px;       /* pole formularza */
+  --kt-przycisk-h:48px; --kt-przycisk-r:12px; --kt-przycisk-t:14px;   /* przycisk z wersalikami jak .przycisk--r na głównej */
+  --kt-ikona-kolo:48px;                     /* kółko z ikoną marki przy nagłówku karty */
+  --kt-fokus:0 0 0 3px rgb(252 76 2 / .28); /* obwódka aktywnego pola, jak pole Szukaj w menu */
+  /* --- koniec konto --- */
+  /* --- informacje: jak zamawiać, katalog logo, wizualizacja, link nieważny, obsługa wizualizacji, e-maile, stany (informacje.css) --- */
+  /* liczby bez jednostki mnoży --u (od 1100 px); H1 w tym samym stopniu co w blokach sklepu, zamówienia i konta */
+  --inf-h1:44; --inf-h1-lh:52;                  /* H1 w ciemnej karcie otwarcia (jak zamawiać, katalog, link nieważny) */
+  --inf-h1-m:clamp(28px, 7.6vw, 34px);          /* telefon */
+  --inf-h1-s:34; --inf-h1-s-lh:42;              /* H1 widoków roboczych na betonie (wizualizacja, obsługa, e-maile, stany) */
+  --inf-h1-s-m:clamp(24px, 6.6vw, 28px);
+  --inf-lead:18px; --inf-lead-lh:28px;          /* zdanie pod H1 */
+  --inf-tekst:16; --inf-tekst-lh:26;            /* akapit w karcie informacji */
+  --inf-karta-p:32; --inf-karta-r:24;           /* biała karta: wnętrze i zaokrąglenie, × --u */
+  --inf-karta-p-m:20px; --inf-karta-r-m:18px;
+  --inf-przycisk-h:48px; --inf-przycisk-r:12px; /* przycisk z wersalikami, jak w bloku konta */
+  --inf-kolko:56;                               /* kółko z ikoną marki, × --u (telefon 44 px) */
+  --inf-welon:rgb(25 25 24 / .92);              /* przyciemnienie półtonu pod tekstem w ciemnej karcie */
+  /* --- koniec informacje --- */
+}

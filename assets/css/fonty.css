@@ -1,0 +1,9 @@
+/* Montserrat (SIL OFL) z własnego serwera, bez Google Fonts (RODO).
+   Plik zmienny wght 100–900, podzbiór z polskimi znakami. */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonty/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
