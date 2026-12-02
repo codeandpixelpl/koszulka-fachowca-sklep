@@ -1,0 +1,281 @@
+/* Konto w stylu nowej strony głównej (2.12.2026): logowanie.html i konto-*.html. Ładowany po sklep.css i zamowienie.css.
+   Zakres: body.kt (strony_konto.py, funkcje logowanie, konto i widoki konta). Tokeny: blok „konto” w tokens.css.
+   Ciemna karta z półtonem jak „Jak zamawiać” na głównej, treść w białych kartach na betonie.
+   Poniżej 1100 px układ telefonu, od 1100 px wartości z Figmy mnożone przez --u. */
+
+/* ------------------------------------------------------------ baza */
+.kt .kt-main { padding: 0 0 32px; }
+.kt .kt-h1 { font-size: var(--kt-h1-m); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.kt .kt-h2 { font-size: 24px; font-weight: 800; line-height: 1.2; }
+.kt .kt-karta { border: 0; border-radius: var(--kt-karta-r-m); background: #fff; padding: var(--kt-karta-p-m); }
+.kt .kt-tresc { display: grid; gap: 12px; margin-top: 12px; }
+
+/* tło z półtonem i welon, wspólne dla nagłówka konta i panelu logowania */
+.kt .kt-tlo, .kt .kt-welon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kt .kt-tlo { z-index: -3; max-width: none; object-fit: cover; object-position: 85% 50%; }
+.kt .kt-welon { z-index: -2; background: linear-gradient(180deg, rgb(25 25 24 / .7) 0, rgb(25 25 24 / .93) 55%, rgb(25 25 24 / .97) 100%); }
+
+/* przyciski: wersaliki i zaokrąglenie jak .przycisk--r na głównej */
+.kt .btn { display: inline-flex; align-items: center; justify-content: center; margin: 0;   /* bez reguły celu dotykowego z styles.css (.poz__prawa a) */
+  min-height: var(--kt-przycisk-h); padding: 0 22px; border: 2px solid var(--pomarancz); border-radius: var(--kt-przycisk-r); background: var(--pomarancz);
+  color: var(--grafit); font-size: var(--kt-przycisk-t); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  transition: background var(--czas), border-color var(--czas), color var(--czas); }
+.kt .btn:hover { background: var(--pomarancz-jasny); border-color: var(--pomarancz-jasny); }
+.kt .btn--2 { background: transparent; border-color: var(--grafit); color: var(--grafit); }
+.kt .btn--2:hover { background: var(--grafit); border-color: var(--grafit); color: #fff; }
+.kt .btn[disabled] { background: var(--beton); border-color: var(--linia); color: #8C8B86; }
+.kt .btn--pelny { width: 100%; }
+.kt .kt-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0; font-size: 14px; font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.kt .kt-link:hover { color: var(--pomarancz); }
+
+/* pola formularza */
+.kt .pole { gap: 7px; }
+.kt .pole label { font-size: 13px; font-weight: 700; }
+.kt .pole input { min-height: var(--kt-pole-h); padding: 0 16px; border: 1.5px solid var(--linia); border-radius: var(--kt-pole-r); background: #fff;
+  font-size: 15px; transition: border-color var(--czas), box-shadow var(--czas); }
+.kt .pole input:hover { border-color: #B9B6AE; }
+.kt .pole input:focus, .kt .pole input:focus-visible { outline: 0; border-color: var(--pomarancz); box-shadow: var(--kt-fokus); }
+.kt .wybor { align-items: center; font-size: 14px; line-height: 1.45; }
+.kt .wybor input { width: 20px; height: 20px; margin: 0; accent-color: var(--pomarancz); }
+
+/* komunikat z ikoną */
+.kt .kt-kom { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; padding: 14px 18px; border: 0; border-radius: var(--kt-karta-r-m); background: #fff; font-size: 15px; line-height: 1.5; }
+.kt .kt-kom b { font-weight: 800; }
+.kt .kt-kom__ik { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.kt .kt-karta .kt-kom { background: var(--beton-2); }   /* komunikat w białej karcie */
+.kt .kt-kom--pom { background: var(--pomarancz-tlo); box-shadow: inset 0 0 0 1.5px rgb(252 76 2 / .35); }
+.kt .kt-kom--ok { background: var(--ok-tlo); box-shadow: inset 0 0 0 1.5px rgb(30 123 76 / .3); }
+.kt .kt-kom--blad, .kt .kt-karta .kt-kom--blad { background: var(--blad-tlo); box-shadow: inset 4px 0 0 var(--blad); color: var(--grafit); font-size: 14px; }
+.kt .kt-kom--blad b { color: var(--blad); }
+
+/* statusy wizualizacji: pigułki jak na głównej */
+.kt .status { min-height: 30px; padding: 0 12px; font-size: 12px; font-weight: 700; }
+
+/* kółko z ikoną marki */
+.kt .kt-info__ik, .kt .kt-sek__ik, .kt .kt-pusto__ik { display: grid; place-items: center; flex: none; width: var(--kt-ikona-kolo); height: var(--kt-ikona-kolo);
+  border-radius: 50%; background: var(--beton); color: var(--pomarancz); }
+.kt .kt-info__ik .ik, .kt .kt-sek__ik .ik, .kt .kt-pusto__ik .ik { width: 58%; height: 58%; }
+
+/* ------------------------------------------------------------ nagłówek konta: ciemna karta z tytułem i menu */
+.kt .kt-glowa { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--sekcja-m); padding: 24px 18px 18px; border-radius: var(--r-xl);
+  background: var(--grafit); color: #fff; }
+.kt .kt-okruszki { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 13px; font-weight: 500; color: rgb(255 255 255 / .7); }
+.kt .kt-okruszki { min-height: 32px; }
+.kt .kt-okruszki a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: -6px 0; }   /* cel dotykowy 44 px bez wyższego wiersza */
+.kt .kt-okruszki a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.kt .kt-okruszki > span:last-child { color: #fff; font-weight: 600; }
+.kt .kt-glowa .kt-h1 { margin-top: 8px; }
+.kt .kt-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; color: rgb(255 255 255 / .78); font-size: 14px; }
+.kt .kt-meta b { color: #fff; font-weight: 700; }
+.kt .kt-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
+.kt .kt-menu__poz { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid rgb(255 255 255 / .16); border-radius: 12px;
+  background: rgb(255 255 255 / .07); font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; transition: background var(--czas), border-color var(--czas); }
+.kt .kt-menu__poz .ik { width: 20px; height: 20px; color: var(--pomarancz); }
+.kt .kt-menu__poz:hover { background: rgb(255 255 255 / .16); }
+.kt .kt-menu__poz.jest { border-color: var(--pomarancz); background: var(--pomarancz); color: var(--grafit); }
+.kt .kt-menu__poz.jest .ik { color: var(--grafit); }
+.kt .kt-menu__poz--wyl { background: transparent; }
+.kt .kt-menu__poz--wyl .ik { color: rgb(255 255 255 / .8); }
+
+/* ------------------------------------------------------------ logowanie: panel ze zdjęciem i karta formularza */
+.kt .kt-log { display: grid; gap: 12px; margin-top: var(--sekcja-m); }
+.kt .kt-log__panel { position: relative; isolation: isolate; overflow: hidden; min-height: 232px; padding: 28px 20px; border-radius: var(--r-xl);
+  background: var(--grafit); color: #fff; }
+.kt .kt-log__panel .kt-welon { background: linear-gradient(90deg, rgb(25 25 24 / .96) 0, rgb(25 25 24 / .85) 50%, rgb(25 25 24 / .35) 100%); }
+.kt .kt-log__osoba { position: absolute; z-index: -1; right: -6px; bottom: 0; width: 150px; height: auto; max-width: none; }
+.kt .kt-log__tekst { position: relative; max-width: 60%; }
+.kt .kt-log__tekst p { margin-top: 12px; color: rgb(255 255 255 / .8); font-size: 15px; font-weight: 500; line-height: 1.5; }
+.kt .kt-log__karta { padding: 6px var(--kt-karta-p-m) 24px; }
+.kt .kt-zakl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 14px; padding: 4px; border: 0; border-radius: 14px; background: var(--beton); overflow: visible; }
+.kt .kt-zakl button { min-height: 46px; padding: 0 10px; border: 0; border-radius: 10px; color: var(--szary); font-size: 14px; font-weight: 700;
+  transition: background var(--czas), color var(--czas), box-shadow var(--czas); }
+.kt .kt-zakl button:hover { color: var(--grafit); }
+.kt .kt-zakl button.aktywna { background: #fff; color: var(--grafit); box-shadow: 0 2px 10px rgb(25 25 24 / .12); }
+.kt .kt-log__karta .panel { padding: 22px 0 0; }
+.kt .kt-form { display: grid; gap: 16px; }
+.kt .kt-log__karta > .kt-form { padding-top: 18px; }
+.kt .kt-form p { color: var(--szary); font-size: 15px; line-height: 1.55; }
+.kt .kt-form .kt-link { justify-self: start; }
+.kt .kt-form__rzad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin-top: -4px; }
+.kt .kt-zgody { display: grid; margin-top: -4px; }
+.kt .kt-zgody .wybor { padding: 6px 0; }
+.kt .kt-zgody { min-width: 0; padding: 0; border: 0; }
+.kt .kt-zgody .wybor span { font-size: 14px; line-height: 1.5; }
+.kt .kt-zgody .wybor { align-items: flex-start; }
+.kt .kt-zgody .wybor input { margin-top: 1px; flex: none; }
+.kt .kt-zgody a, .kt .kt-klauzula a { display: inline; min-height: 0; margin: 0; padding: 0; color: inherit; text-decoration: underline;
+  text-decoration-color: var(--pomarancz); text-underline-offset: 3px; }
+.kt .kt-wym { color: var(--pomarancz); font-weight: 800; }
+
+/* klauzula informacyjna RODO pod formularzem */
+.kt .kt-klauzula { margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--linia-jasna); color: var(--szary); font-size: 12.5px; line-height: 1.55; }
+.kt .kt-form p.kt-klauzula { font-size: 12.5px; line-height: 1.55; }
+.kt .kt-dane > .kt-klauzula { margin-top: 0; padding: 0 4px; border: 0; }
+
+/* ------------------------------------------------------------ zamówienia: tabela w karcie */
+.kt .kt-tab { border: 0; border-radius: 0; background: none; font-size: 15px; }
+.kt .kt-tab th { padding: 14px 16px; border-bottom: 1px solid var(--linia-jasna); background: none; color: var(--szary); font-size: 12px; font-weight: 700;
+  letter-spacing: .06em; line-height: 1.35; }
+.kt .kt-tab td { padding: 18px 16px; border-bottom: 1px solid var(--linia-jasna); font-weight: 500; }
+.kt .kt-tab tbody tr:last-child td { border-bottom: 0; }
+.kt .kt-nr { font-weight: 800; }
+.kt .kt-nr:hover { color: var(--pomarancz); text-decoration: underline; text-underline-offset: 3px; }
+.kt .kt-wiz-st { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 600; }
+.kt .kt-tab__akcja { text-align: right; }
+.kt .kt-tab .btn { min-height: 44px; padding: 0 18px; font-size: 13px; }
+.kt .kt-pusto { display: grid; justify-items: center; gap: 16px; padding: 44px 20px; text-align: center; }
+.kt .kt-pusto__ik { --kt-ikona-kolo: 72px; }
+.kt .kt-pusto p { font-size: 17px; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .kt .kt-karta--tab { padding: 0; background: none; }
+  .kt .kt-tab tbody { display: grid; gap: 12px; }
+  .kt .kt-tab tr { padding: 12px 0 16px; border: 0; border-radius: var(--kt-karta-r-m); background: #fff; }
+  .kt .kt-tab td { align-items: center; min-height: 40px; padding: 4px 16px; border: 0; }
+  .kt .kt-tab td::before { font-weight: 600; }
+  .kt .kt-tab td:first-child { margin-bottom: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--linia-jasna); font-size: 17px; }
+  .kt .kt-tab .kt-tab__akcja { padding-top: 12px; }
+  .kt .kt-tab .kt-tab__akcja::before { content: none; }
+  .kt .kt-tab .btn { width: 100%; }
+}
+
+/* ------------------------------------------------------------ szczegóły zamówienia */
+.kt .kt-pozycje { padding-top: 4px; padding-bottom: 4px; }
+.kt .kt-pozycje .poz { gap: 14px 18px; padding: 20px 0; border-top: 1px solid var(--linia-jasna); border-bottom: 0; }
+.kt .kt-pozycje .poz:first-child { border-top: 0; }
+.kt .kt-pozycje .foto, .kt .kt-wiz .foto, .kt .kt-wiz .ph { border-color: var(--linia-jasna); border-radius: 14px; background: var(--beton-2); }
+.kt .kt-pozycje .foto img, .kt .kt-wiz .foto img { object-fit: cover; }
+/* zdjęcia produktów na osobach (640 × 960) w kwadracie: kadr na tors z nadrukiem */
+.kt .kt-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.kt .kt-wiz .kt-foto img { object-position: 50% 30%; }
+.kt .kt-pozycje h3, .kt .kt-wiz h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.kt .kt-pozycje .poz dl, .kt .kt-wiz dl { gap: 3px 12px; margin-top: 8px; font-size: 14px; }
+.kt .kt-pozycje .cena b { font-size: 20px; font-weight: 800; }
+.kt .kt-pozycje .poz__prawa { gap: 12px; }
+.kt .kt-info { display: grid; gap: 12px; }
+.kt .kt-info__k { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 14px; }
+.kt .kt-info__ik { grid-row: span 2; }
+.kt .kt-info__k h4 { align-self: end; color: var(--grafit); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+.kt .kt-info__k p { align-self: start; min-height: 20px; }
+
+/* ------------------------------------------------------------ wizualizacje: filtry i karty */
+.kt .kt-filtry { display: flex; gap: 8px; margin: 0 calc(-1 * var(--bok-m)); padding: 2px var(--bok-m) 4px; overflow-x: auto; scrollbar-width: none; }
+.kt .kt-filtry::-webkit-scrollbar { display: none; }
+.kt .kt-filtr { flex: none; min-height: 44px; padding: 0 18px; border: 1.5px solid #fff; border-radius: var(--r-pigulka); background: #fff;
+  font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color var(--czas), background var(--czas), color var(--czas); }
+.kt .kt-filtr:hover { border-color: var(--grafit); }
+.kt .kt-filtr[aria-pressed="true"] { border-color: var(--grafit); background: var(--grafit); color: #fff; }
+.kt .kt-wiz-siatka { display: grid; gap: 12px; }
+.kt .kt-wiz { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+.kt .kt-wiz dl { display: grid; grid-template-columns: auto 1fr; color: var(--szary); }
+.kt .kt-wiz dd { color: var(--grafit); font-weight: 600; }
+.kt .kt-wiz__dol { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 16px; border-top: 1px solid var(--linia-jasna); }
+@media (max-width: 599px) {
+  .kt .kt-wiz__dol .btn, .kt .kt-pozycje .poz__prawa .btn { width: 100%; }
+}
+
+/* ------------------------------------------------------------ dane i adresy */
+.kt .kt-dane { display: grid; gap: 12px; }
+.kt .kt-sek { display: grid; gap: 18px; min-width: 0; margin: 0; }
+.kt .kt-sek__tyt { float: left; display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; }
+.kt .kt-sek__tyt h3 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.kt .kt-sek__pola { min-width: 0; }
+.kt .kt-pola { display: grid; gap: 14px 20px; }
+.kt .kt-wybor { padding: 0; }
+.kt .kt-zapis { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.kt .kt-zapis .kt-kom { flex: 1 1 260px; }
+@media (max-width: 599px) {
+  .kt .kt-zapis .btn { width: 100%; }
+}
+@media (min-width: 600px) {
+  .kt .kt-pola { grid-template-columns: 1fr 1fr; }
+}
+
+/* ------------------------------------------------------------ tablet */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .kt .kt-menu { display: flex; flex-wrap: wrap; }
+  .kt .kt-menu__poz { padding: 0 18px; }
+  .kt .kt-menu__poz--wyl { margin-left: auto; }
+  .kt .kt-wiz-siatka { grid-template-columns: 1fr 1fr; }
+  .kt .kt-log__osoba { width: 210px; right: 4%; }
+}
+
+/* ------------------------------------------------------------ komputer: wymiary z siatki głównej, mnożone przez --u */
+@media (min-width: 1100px) {
+  .kt .kt-main { padding-bottom: calc(var(--odstep-sekcji) * var(--u)); }
+  .kt .kt-h1 { font-size: calc(var(--kt-h1) * var(--u)); line-height: calc(var(--kt-h1-lh) * var(--u)); letter-spacing: -.5px; }
+  .kt .kt-karta { border-radius: calc(var(--kt-karta-r) * var(--u)); padding: calc(var(--kt-karta-p) * var(--u)); }
+  .kt .kt-tresc { gap: calc(var(--kt-odstep) * var(--u)); margin-top: calc(var(--kt-odstep) * var(--u)); }
+  .kt .kt-kom { border-radius: calc(var(--kt-karta-r) * var(--u)); padding: calc(18 * var(--u)) calc(24 * var(--u)); font-size: max(14px, calc(16 * var(--u))); }
+
+  /* nagłówek konta */
+  .kt .kt-glowa { margin-top: calc(var(--odstep-karty) * var(--u)); padding: calc(var(--kt-glowa-py) * var(--u)) calc(var(--kt-glowa-px) * var(--u));
+    border-radius: calc(32 * var(--u)); }
+  .kt .kt-welon { background: linear-gradient(90deg, rgb(25 25 24) 0, rgb(25 25 24) 45%, rgb(25 25 24 / .45) 78%, rgb(25 25 24 / .1) 100%); }
+  .kt .kt-glowa .kt-h1 { margin-top: calc(12 * var(--u)); }
+  .kt .kt-okruszki { font-size: max(12px, calc(14 * var(--u))); }
+  .kt .kt-meta { gap: 0 calc(28 * var(--u)); margin-top: calc(14 * var(--u)); font-size: max(14px, calc(16 * var(--u))); }
+  .kt .kt-menu { display: flex; gap: calc(10 * var(--u)); margin-top: calc(32 * var(--u)); }
+  .kt .kt-menu__poz { gap: calc(10 * var(--u)); min-height: 44px; height: calc(var(--kt-menu-h) * var(--u)); padding: 0 calc(20 * var(--u));
+    border-radius: calc(12 * var(--u)); font-size: max(13px, calc(15 * var(--u))); white-space: nowrap; }
+  .kt .kt-menu__poz .ik { width: calc(24 * var(--u)); height: calc(24 * var(--u)); min-width: 18px; min-height: 18px; }
+  .kt .kt-menu__poz--wyl { margin-left: calc(14 * var(--u)); }
+
+  /* logowanie */
+  .kt .kt-log { grid-template-columns: minmax(0, 1fr) calc(var(--kt-log-karta) * var(--u)); gap: calc(var(--kt-odstep) * var(--u));
+    margin-top: calc(var(--odstep-karty) * var(--u)); }
+  .kt .kt-log__panel { min-height: calc(var(--kt-log-panel) * var(--u)); padding: calc(56 * var(--u)); border-radius: calc(32 * var(--u)); }
+  .kt .kt-log__panel .kt-welon { background: linear-gradient(90deg, rgb(25 25 24) 0, rgb(25 25 24 / .92) 40%, rgb(25 25 24 / .4) 75%, rgb(25 25 24 / .15) 100%); }
+  .kt .kt-log__osoba { right: calc(10 * var(--u)); width: calc(380 * var(--u)); }
+  .kt .kt-log__tekst { max-width: calc(380 * var(--u)); }
+  .kt .kt-log__tekst p { margin-top: calc(18 * var(--u)); font-size: max(14px, calc(17 * var(--u))); }
+  .kt .kt-log__karta { padding: calc(40 * var(--u)) calc(48 * var(--u)); }
+  .kt .kt-zakl { margin-top: 0; }
+
+  /* zamówienia */
+  .kt .kt-karta--tab { padding: calc(8 * var(--u)) calc(16 * var(--u)); }
+  .kt .kt-tab th, .kt .kt-tab td { padding-inline: calc(16 * var(--u)); }
+  .kt .kt-tab td { padding-block: calc(20 * var(--u)); }
+
+  /* szczegóły zamówienia */
+  .kt .kt-pozycje { padding: calc(8 * var(--u)) calc(var(--kt-karta-p) * var(--u)); }
+  .kt .kt-pozycje .poz { grid-template-columns: calc(120 * var(--u)) minmax(0, 1fr) auto; gap: calc(24 * var(--u)); padding: calc(24 * var(--u)) 0; }
+  .kt .kt-pozycje h3, .kt .kt-wiz h3 { font-size: max(15px, calc(18 * var(--u))); }
+  .kt .kt-pozycje .cena b { font-size: calc(22 * var(--u)); }
+  .kt .kt-info { grid-template-columns: repeat(3, 1fr); gap: calc(var(--kt-odstep) * var(--u)); }
+  .kt .kt-info__k { column-gap: calc(18 * var(--u)); }
+
+  /* wizualizacje */
+  .kt .kt-filtry { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+  .kt .kt-wiz-siatka { grid-template-columns: 1fr 1fr; gap: calc(var(--kt-odstep) * var(--u)); }
+  .kt .kt-wiz { grid-template-columns: calc(150 * var(--u)) minmax(0, 1fr); gap: calc(24 * var(--u)); }
+  .kt .kt-wiz__dol { padding-top: calc(20 * var(--u)); }
+
+  /* dane i adresy */
+  .kt .kt-dane { gap: calc(var(--kt-odstep) * var(--u)); }
+  .kt .kt-sek { grid-template-columns: calc(var(--kt-sek-tyt) * var(--u)) minmax(0, 1fr); align-items: start; gap: calc(32 * var(--u));
+    padding: calc(var(--kt-karta-p) * var(--u)) calc(40 * var(--u)); }
+  .kt .kt-sek__tyt { width: auto; padding-top: 14px; }
+  .kt .kt-sek__tyt h3 { font-size: max(16px, calc(20 * var(--u))); }
+  .kt .kt-zapis .btn { min-width: calc(240 * var(--u)); }
+}
+
+/* ------------------------------------------------------------ wąski ekran (audyt 2.12, WCAG 1.4.10: 320 px bez przewijania w bok) */
+@media (max-width: 900px) {
+  .kt .kt-tab { display: block; width: 100%; }
+  .kt .kt-tab tbody { grid-template-columns: minmax(0, 1fr); }
+  .kt .kt-tab td { min-width: 0; flex-wrap: wrap; }
+}
+.kt .kt-menu__poz, .kt .kt-wiz__opis, .kt .kt-wiz dd { min-width: 0; }
+.kt .kt-wiz dd { overflow-wrap: anywhere; }
+@media (max-width: 359px) {
+  .kt .kt-menu { display: flex; flex-wrap: wrap; }
+  .kt .kt-menu__poz { flex: 1 1 auto; padding: 0 10px; }
+  .kt .kt-tab td { display: block; }
+  .kt .kt-tab td::before { display: block; margin-bottom: 2px; }
+  .kt .kt-wiz { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .kt .kt-wiz dl { grid-template-columns: 1fr; gap: 0; }
+  .kt .kt-wiz dt:not(:first-child) { margin-top: 6px; }
+}

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Podgląd mobile i desktop</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#12110f; --bar:#1b1a17; --line:#2e2c28; --txt:#e9e6e0;
+    --dim:#9a958c; --acc:#c9a227; --pane:#0c0b0a;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg);color:var(--txt);
+    font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+
+  /* ---------- pasek ---------- */
+  .bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:14px;
+    padding:8px 14px;background:var(--bar);border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .bar b{font-weight:600;letter-spacing:.02em}
+  .sep{width:1px;height:22px;background:var(--line)}
+  label{display:flex;align-items:center;gap:6px;color:var(--dim);white-space:nowrap}
+  select,button{
+    font:inherit;color:var(--txt);background:#252320;
+    border:1px solid var(--line);border-radius:6px;padding:5px 8px;cursor:pointer;
+  }
+  select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:transparent;padding:6px 13px;color:var(--dim)}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--acc);color:#1a1710;font-weight:600}
+  .ikonowy{display:inline-flex;align-items:center;justify-content:center;
+    flex:none;width:34px;height:34px;padding:0}
+  .ikonowy svg{width:16px;height:16px;flex:none;
+    fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+  .ikonowy svg .srodek{fill:currentColor;stroke:none}
+  .ikonowy[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#1a1710;font-weight:600}
+  .push{margin-left:auto}
+  a.plain{color:var(--dim);text-decoration:none;border-bottom:1px dotted var(--line)}
+  a.plain:hover{color:var(--txt)}
+
+  /* ---------- sceny ---------- */
+  .stage{flex:1 1 auto;display:flex;gap:18px;padding:18px;overflow:auto;justify-content:center}
+  .pane{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .cap{
+    display:flex;align-items:baseline;gap:8px;color:var(--dim);
+    font-size:11px;letter-spacing:.06em;text-transform:uppercase
+  }
+  .cap span{color:#6d6862;text-transform:none;letter-spacing:0}
+  .box{
+    position:relative;background:var(--pane);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    box-shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  .box iframe{border:0;display:block;transform-origin:top left;background:#fff}
+  body[data-view="mobile"] .pane-desktop,
+  body[data-view="desktop"] .pane-mobile{display:none}
+
+  .kopiowanie{
+    position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:99;
+    max-width:min(680px,92vw);
+    background:#1d1c19;border:1px solid var(--acc);border-radius:8px;
+    padding:10px 14px;color:var(--txt);font-size:12px;line-height:1.45;
+    white-space:pre-wrap;opacity:0;transition:opacity .15s ease;pointer-events:none
+  }
+  .kopiowanie[data-widac]{opacity:1}
+  .kopiowanie[data-recznie]{pointer-events:auto;user-select:text;border-color:#c46b4a}
+  /* Stan trybu niesie sam przycisk. Ramka zostaje nietknięta, bo obrys wchodził
+     w ocenę projektu, a to on jest tu przedmiotem oglądania. */
+  body[data-wskaznik] .box{cursor:crosshair}
+
+
+  /* podpis skrótów nie może wchodzić na ramkę */
+  .stage{padding-bottom:40px}
+  .hint{
+    position:fixed;left:14px;bottom:12px;color:#5d5952;font-size:11px;
+    pointer-events:none
+  }
+</style>
+</head>
+<body data-view="both">
+
+<div class="bar">
+  <b>Podgląd</b>
+
+  <div class="seg" role="group" aria-label="Widok">
+    <button data-view="mobile"  aria-pressed="false">Mobile</button>
+    <button data-view="desktop" aria-pressed="false">Desktop</button>
+    <button data-view="both"    aria-pressed="true">Oba</button>
+  </div>
+
+  <button id="wskaznik" class="ikonowy" aria-pressed="false"
+          aria-label="Wskaźnik elementu"
+          title="Wskaż element w ramce i skopiuj jego opis (W)">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="5.2"/>
+      <path d="M10 .8v4.2M10 15v4.2M.8 10h4.2M15 10h4.2"/>
+      <circle cx="10" cy="10" r="1.4" class="srodek"/>
+    </svg>
+  </button>
+
+  <div class="sep"></div>
+
+  <label>Strona
+    <select id="page"></select>
+  </label>
+
+  <label>M
+    <select id="wm">
+      <option>360</option><option selected>390</option><option>430</option>
+    </select>
+  </label>
+
+  <label>D
+    <select id="wd">
+      <option>1280</option><option selected>1440</option><option>1728</option>
+    </select>
+  </label>
+
+  <label style="cursor:pointer">
+    <input type="checkbox" id="sync"> przewijanie razem
+  </label>
+
+  <div class="push"></div>
+  <button id="reload" title="Przeładuj obie ramki (R)">Odśwież</button>
+  <a class="plain" id="solo" href="#" target="_blank">otwórz osobno</a>
+</div>
+
+<div class="stage" id="stage">
+  <div class="pane pane-mobile">
+    <div class="cap">Mobile <span id="capm"></span></div>
+    <div class="box" id="boxm"><iframe id="fm" title="Widok mobilny"></iframe></div>
+  </div>
+  <div class="pane pane-desktop">
+    <div class="cap">Desktop <span id="capd"></span></div>
+    <div class="box" id="boxd"><iframe id="fd" title="Widok desktopowy"></iframe></div>
+  </div>
+</div>
+
+<div class="kopiowanie" id="kopiowanie"></div>
+<div class="hint">1 / 2 / 3 widok · ← → strona · R odśwież · W wskaźnik</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const S = {
+    view: localStorage.getItem('pv.view') || 'both',
+    page: localStorage.getItem('pv.page') || 'glowna.html',
+    wm: +(localStorage.getItem('pv.wm') || 390),
+    wd: +(localStorage.getItem('pv.wd') || 1440),
+    sync: localStorage.getItem('pv.sync') === '1',
+  };
+  const HD = 900;                       // wysokość viewportu desktop
+  const fm = $('#fm'), fd = $('#fd');
+
+  /* ---------- lista stron ---------- */
+  /* Lista podstron: najpierw docs/pages.json (etap 6 go tworzy i utrzymuje),
+     potem pages.json obok, a na końcu lista wpisana przy instalacji. Dzięki
+     temu podgląd działa też w projekcie, który nigdy nie przeszedł procesu. */
+  const STRONY_ZAPASOWE = /*__STRONY__*/[["glowna.html", "Strona główna"], ["index.html", "Spis widoków"], ["brak-wynikow.html", "Brak wyników"], ["e-maile.html", "Wiadomości e-mail"], ["jak-zamawiac.html", "Strona tekstowa: Jak zamawiać"], ["katalog-logo.html", "Katalog logo"], ["konto-dane.html", "Konto: dane i adresy"], ["konto-wizualizacje.html", "Konto: wizualizacje"], ["konto-zamowienia.html", "Konto: zamówienia"], ["konto-zamowienie.html", "Konto: szczegóły zamówienia"], ["koszyk.html", "Koszyk"], ["link-niewazny.html", "Link nieważny"], ["lista.html", "Lista produktów"], ["logowanie.html", "Logowanie"], ["obsluga-wizualizacji.html", "Obsługa wizualizacji"], ["potwierdzenie.html", "Potwierdzenie zamówienia"], ["produkt.html", "Karta produktu"], ["pusty-koszyk.html", "Pusty koszyk"], ["stany.html", "Stany i komponenty"], ["wizualizacja.html", "Akceptacja wizualizacji"], ["zamowienie.html", "Zamówienie"]];
+  async function pages() {
+    for (const sciezka of ['docs/pages.json', 'pages.json']) {
+      try {
+        const r = await fetch(sciezka, {cache:'no-store'});
+        if (r.ok) {
+          const dane = await r.json();
+          if (Array.isArray(dane) && dane.length) return dane;
+        }
+      } catch (e) {}
+    }
+    return STRONY_ZAPASOWE;
+  }
+
+  /* ---------- układ ---------- */
+  function layout() {
+    const stage = $('#stage');
+    const gap = 18, pad = 36;
+    const availH = stage.clientHeight - 26 - 7;          // podpis + odstęp
+    const both = S.view === 'both';
+    const availW = Math.max(280, stage.clientWidth - pad - (both ? S.wm + gap : 0));
+
+    // mobile: bez skalowania, prawdziwe piksele
+    fm.style.width = S.wm + 'px';
+    fm.style.height = availH + 'px';
+    fm.style.transform = 'none';
+    $('#boxm').style.width = S.wm + 'px';
+    $('#boxm').style.height = availH + 'px';
+
+    // desktop: prawdziwy viewport 1440x900, przeskalowany do miejsca
+    const sc = Math.max(0.2, Math.min(availW / S.wd, availH / HD, 1));
+    fd.style.width = S.wd + 'px';
+    fd.style.height = HD + 'px';
+    fd.style.transform = 'scale(' + sc + ')';
+    $('#boxd').style.width = Math.round(S.wd * sc) + 'px';
+    $('#boxd').style.height = Math.round(HD * sc) + 'px';
+
+    $('#capm').textContent = S.wm + ' px';
+    $('#capd').textContent = S.wd + ' × ' + HD + ' px, ' + Math.round(sc * 100) + '%';
+    podpisy();
+  }
+
+  /* Szerokość układu czytana z wnętrza ramki: gdyby kiedyś znów zaczęła się
+     różnić od deklarowanej, widać to w podpisie, a nie dopiero na telefonie. */
+  function podpisy() {
+    [[fm, '#capm', () => S.wm + ' px'],
+     [fd, '#capd', () => S.wd + ' × ' + HD + ' px']].forEach(([ramka, sel, bazowy]) => {
+      let realna = null;
+      try { realna = ramka.contentDocument.documentElement.clientWidth; } catch (e) {}
+      const el = $(sel);
+      const dekl = ramka === fm ? S.wm : S.wd;
+      if (realna && Math.abs(realna - dekl) > 1) {
+        el.textContent = bazowy() + ' (układ ' + realna + ' px)';
+        el.style.color = '#e0a03a';
+      } else {
+        el.style.color = '';
+      }
+    });
+  }
+
+  /* ---------- ładowanie ---------- */
+  function load(force) {
+    const bust = force ? ('?t=' + Date.now()) : '';
+    if (force || !fm.src.includes(S.page)) fm.src = S.page + bust;
+    if (force || !fd.src.includes(S.page)) fd.src = S.page + bust;
+    $('#solo').href = S.page;
+    document.title = 'Podgląd · ' + S.page;
+  }
+
+  /* ---------- pasek przewijania w ramce ----------
+     Przeglądarka na biurku rysuje w iframie klasyczny pasek i zabiera mu
+     15 px szerokości, więc ramka opisana jako 390 px układała stronę na 375.
+     Telefon go nie ma. Ramki są z tego samego źródła, więc da się wstrzyknąć
+     styl do środka. */
+  function bezPaska(ramka) {
+    let d;
+    try { d = ramka.contentDocument; if (!d) return; } catch (e) { return; }
+    if (d.getElementById('podglad-bez-paska')) return;
+    const st = d.createElement('style');
+    st.id = 'podglad-bez-paska';
+    st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{width:0!important;height:0!important}';
+    (d.head || d.documentElement).appendChild(st);
+  }
+
+  /* ---------- synchronizacja przewijania ---------- */
+  let lock = 0;
+  function ratio(w) {
+    const d = w.document.documentElement;
+    const max = d.scrollHeight - w.innerHeight;
+    return max > 0 ? w.scrollY / max : 0;
+  }
+  function apply(w, r) {
+    const d = w.document.documentElement;
+    const max = d.scrollHeight - w.innerHeight;
+    w.scrollTo(0, r * Math.max(max, 0));
+  }
+  function wire(from, to) {
+    let w;
+    try { w = from.contentWindow; if (!w.document) return; } catch (e) { return; }
+    w.addEventListener('scroll', () => {
+      if (!S.sync || lock === to) return;
+      lock = from;
+      try { apply(to.contentWindow, ratio(w)); } catch (e) {}
+      requestAnimationFrame(() => { lock = 0; });
+    }, {passive:true});
+  }
+  fm.addEventListener('load', () => { bezPaska(fm); wire(fm, fd); podpisy(); stan.delete(fm); podepnijWskaznik(fm, S.wm); });
+  fd.addEventListener('load', () => { bezPaska(fd); wire(fd, fm); podpisy(); stan.delete(fd); podepnijWskaznik(fd, S.wd); });
+
+  /* ---------- wskaźnik sekcji ----------
+     Zaznaczasz element w ramce, do schowka trafia jego opis: podstrona,
+     numer i nagłówek sekcji, sam element i selektor. To wkleja się w rozmowę
+     zamiast zrzutu ekranu, bez zgadywania, o którą sekcję chodzi. */
+  function nazwaSekcji(el, d) {
+    const sek = el.closest('section, header, footer');
+    if (!sek) return null;
+    /* Numer sekcji liczony wśród rodzeństwa najwyższego poziomu, a gdy strona
+       nie trzyma tej struktury (sekcje zagnieżdżone), wśród wszystkich sekcji
+       dokumentu. Bez tego drugiego przejścia numer wypadał jako "?". */
+    let rodzenstwo = [...d.querySelectorAll('main > section, body > section')];
+    let nr = rodzenstwo.indexOf(sek);
+    if (nr < 0) { rodzenstwo = [...d.querySelectorAll('section')]; nr = rodzenstwo.indexOf(sek); }
+    const nag = sek.querySelector('h1, h2');
+    return {
+      numer: nr >= 0 ? (nr + 1) + '/' + rodzenstwo.length : null,
+      /* innerText, nie textContent: pismo odręczne to dwa osobne bloki i przy
+         textContent sklejały się w "budujeapetyt." bez spacji. */
+      tytul: nag ? (nag.innerText || nag.textContent).trim().replace(/\s+/g, ' ').slice(0, 60) : null,
+      znacznik: '<' + sek.tagName.toLowerCase() +
+                (sek.className ? ' class="' + sek.className.trim().split(/\s+/).slice(0, 3).join(' ') + '"' : '') + '>'
+    };
+  }
+
+  function selektor(el, d) {
+    const czesci = [];
+    let n = el;
+    while (n && n !== d.body && czesci.length < 4) {
+      let s = n.tagName.toLowerCase();
+      const kl = (typeof n.className === 'string' ? n.className : '').trim().split(/\s+/).filter(Boolean);
+      if (n.id) { czesci.unshift('#' + n.id); break; }
+      if (kl.length) s += '.' + kl.slice(0, 2).join('.');
+      else {
+        const rodzenstwo = [...n.parentElement.children].filter(x => x.tagName === n.tagName);
+        if (rodzenstwo.length > 1) s += ':nth-of-type(' + (rodzenstwo.indexOf(n) + 1) + ')';
+      }
+      czesci.unshift(s);
+      n = n.parentElement;
+    }
+    return czesci.join(' > ');
+  }
+
+  function opis(el, ramka, szer) {
+    const d = ramka.contentDocument;
+    const s = nazwaSekcji(el, d);
+    const r = el.getBoundingClientRect();
+    const tekst = (el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 70);
+    const linie = ['[podgląd] ' + S.page + ' @ ' + szer + ' px'];
+    if (s) linie.push('sekcja ' + (s.numer || '?') + (s.tytul ? ' · "' + s.tytul + '"' : '') + ' · ' + s.znacznik);
+    linie.push('element: <' + el.tagName.toLowerCase() +
+      ((typeof el.className === 'string' && el.className.trim())
+        ? ' class="' + el.className.trim().split(/\s+/).slice(0, 3).join(' ') + '"' : '') + '>' +
+      (tekst ? ' "' + tekst + '"' : ''));
+    linie.push('selektor: ' + selektor(el, d));
+    linie.push('rozmiar: ' + Math.round(r.width) + '×' + Math.round(r.height) + ' px');
+    return linie.join('\n');
+  }
+
+  let wskaznikWl = false;
+  const stan = new Map();   // ramka -> { podswietlony, sprzataj }
+
+  function podepnijWskaznik(ramka, szer) {
+    let d;
+    try { d = ramka.contentDocument; if (!d) return; } catch (e) { return; }
+    if (stan.has(ramka)) return;
+    let biezacy = null;
+    const podswietl = el => {
+      if (biezacy === el) return;
+      if (biezacy) biezacy.style.outline = biezacy.dataset.podgladObrys || '';
+      biezacy = el;
+      if (el) { el.dataset.podgladObrys = el.style.outline; el.style.outline = '2px solid #c9a227'; el.style.outlineOffset = '-2px'; }
+    };
+    const ruch = e => { if (wskaznikWl) podswietl(e.target); };
+    const klik = e => {
+      if (!wskaznikWl) return;
+      e.preventDefault(); e.stopPropagation();
+      const tekst = opis(e.target, ramka, szer);
+      navigator.clipboard.writeText(tekst).then(
+        () => pokaz('skopiowane do schowka\n\n' + tekst),
+        () => pokaz('schowek niedostępny, zaznacz i skopiuj ręcznie\n\n' + tekst, true));
+    };
+    const wyjscie = () => podswietl(null);
+    d.addEventListener('mouseover', ruch, true);
+    d.addEventListener('click', klik, true);
+    d.addEventListener('mouseleave', wyjscie, true);
+    stan.set(ramka, { wyczysc: () => podswietl(null) });
+  }
+
+  let timerKopii = null;
+  function pokaz(tekst, recznie) {
+    const k = $('#kopiowanie');
+    k.textContent = tekst;
+    k.setAttribute('data-widac', '');
+    k.toggleAttribute('data-recznie', !!recznie);
+    clearTimeout(timerKopii);
+    timerKopii = setTimeout(() => k.removeAttribute('data-widac'), recznie ? 30000 : 6000);
+  }
+
+  function ustawWskaznik(wl) {
+    wskaznikWl = wl;
+    document.body.toggleAttribute('data-wskaznik', wl);
+    $('#wskaznik').setAttribute('aria-pressed', String(wl));
+    if (!wl) stan.forEach(s => s.wyczysc());
+    else pokaz('wskaźnik włączony: kliknij element w ramce, jego opis pójdzie do schowka');
+  }
+  $('#wskaznik').onclick = () => ustawWskaznik(!wskaznikWl);
+
+  /* ---------- sterowanie ---------- */
+  function setView(v) {
+    S.view = v; localStorage.setItem('pv.view', v);
+    document.body.dataset.view = v;
+    document.querySelectorAll('.seg button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    layout();
+  }
+  document.querySelectorAll('.seg button').forEach(b =>
+    b.onclick = () => setView(b.dataset.view));
+
+  $('#page').onchange = e => {
+    S.page = e.target.value; localStorage.setItem('pv.page', S.page); load(false);
+  };
+  $('#wm').onchange = e => {
+    S.wm = +e.target.value; localStorage.setItem('pv.wm', S.wm); layout();
+  };
+  $('#wd').onchange = e => {
+    S.wd = +e.target.value; localStorage.setItem('pv.wd', S.wd); layout();
+  };
+  $('#sync').onchange = e => {
+    S.sync = e.target.checked; localStorage.setItem('pv.sync', S.sync ? '1' : '0');
+  };
+  $('#reload').onclick = () => load(true);
+
+  addEventListener('resize', layout);
+  addEventListener('keydown', e => {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const sel = $('#page'), n = sel.options.length;
+    if (e.key === '1') setView('mobile');
+    else if (e.key === '2') setView('desktop');
+    else if (e.key === '3') setView('both');
+    else if (e.key === 'r' || e.key === 'R') load(true);
+    else if (e.key === 'w' || e.key === 'W') ustawWskaznik(!wskaznikWl);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      sel.selectedIndex = (sel.selectedIndex + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+      sel.dispatchEvent(new Event('change'));
+    } else return;
+    e.preventDefault();
+  });
+
+  /* ---------- start ---------- */
+  pages().then(list => {
+    const sel = $('#page');
+    sel.innerHTML = list.map(([f, t]) =>
+      '<option value="' + f + '">' + t + '</option>').join('');
+    if (!list.some(([f]) => f === S.page)) S.page = list[0][0];
+    sel.value = S.page;
+    $('#wm').value = S.wm; $('#wd').value = S.wd; $('#sync').checked = S.sync;
+    setView(S.view);
+    load(false);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akceptacja wizualizacji · Koszulka Fachowca</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonty/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonty.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/wspolne.css">
+<link rel="stylesheet" href="assets/css/jak.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/sklep.css">
+<link rel="stylesheet" href="assets/css/zamowienie.css">
+<link rel="stylesheet" href="assets/css/konto.css">
+<link rel="stylesheet" href="assets/css/informacje.css">
+<link rel="stylesheet" href="assets/css/pomarancz.css">
+</head>
+<body class="gl podstrona ma-dolny-pasek inf inf--wiz">
+
+<a class="skok" href="#tresc">Przejdź do treści</a>
+<header class="nagl nagl--prosty"><div class="kont nagl__g"><a class="logo" href="glowna.html" aria-label="Koszulka Fachowca, strona główna"><img src="assets/logo/koszulka-fachowca-pionowe-biale.svg" alt="Koszulka Fachowca" width="250" height="84"></a><div class="nagl__akcje"><span class="tylko-kom">Pytania: <a href="tel:+48609184896">+48 609 184 896</a></span></div></div></header>
+<span id="tresc"></span>
+<main class="inf-main"><div class="kont">
+  <div class="inf-glowa">
+    <small class="inf-nadtytul">Zamówienie nr 00000 z dnia DD.MM.RRRR</small>
+    <h1 class="inf-h1 inf-h1--s">Wizualizacja nadruku: Koszulka Malfini 200g z nadrukiem</h1>
+    <div class="rzad inf-glowa__stan"><b data-stan="oczekuje poprawki-form potwierdz poprawki ok1" data-wer="1">Wersja 1</b><b data-stan="nowa ok poprawki-form potwierdz" data-wer="2">Wersja 2</b>
+      <span data-stan="oczekuje poprawki-form potwierdz nowa"><span class="status status--oczekuje">Oczekuje na akceptację</span></span><span data-stan="ok ok1"><span class="status status--ok">Zaakceptowano</span></span><span data-stan="poprawki"><span class="status status--poprawki">Wymaga poprawek</span></span><span data-stan="przygotowanie"><span class="status ">Do przygotowania</span></span></div>
+  </div>
+
+  <div class="kom" data-stan="nowa" style="margin-bottom:24px"><span><b>To jest nowa wersja projektu.</b> Wymaga ponownej akceptacji, także jeśli poprzednia wersja była zaakceptowana.</span></div>
+  <div class="kom" data-stan="ok1" id="kom-ok1" tabindex="-1" style="margin-bottom:24px"><span><b>Zaakceptowano wersję 1 dnia DD.MM.RRRR, godz. GG:MM.</b> Przekazaliśmy projekt do produkcji. Potwierdzenie wysłaliśmy e-mailem.</span></div>
+  <div class="kom" data-stan="ok" id="kom-ok" tabindex="-1" style="margin-bottom:24px"><span><b>Zaakceptowano wersję 2 dnia DD.MM.RRRR, godz. GG:MM.</b> Przekazaliśmy projekt do produkcji. Potwierdzenie wysłaliśmy e-mailem.</span></div>
+  <div class="kom" data-stan="poprawki" id="kom-popr" tabindex="-1" style="margin-bottom:24px"><span><b>Uwagi do wersji 1 wysłane dnia DD.MM.RRRR.</b> Przygotujemy nową wersję i wyślemy link e-mailem.</span></div>
+  <div class="kom" data-stan="przygotowanie" style="margin-bottom:24px"><span><b>Projekt jest w przygotowaniu.</b> Czas oczekiwania na projekt 1-24h. Wyślemy e-mail, gdy wizualizacja będzie gotowa.</span></div>
+
+  <div class="dwie">
+    <div class="kol kol--luz">
+      <div class="karta inf-podglad" data-stan="oczekuje poprawki-form potwierdz nowa ok ok1 poprawki">
+        <div class="zakl"><button type="button" class="aktywna" data-panel="w-przod">Przód</button><button type="button" data-panel="w-tyl">Tył</button></div>
+        <div class="panel aktywny" id="w-przod"><a class="inf-plansza" href="#" data-otworz="m-pow" data-plansza="przod" data-src="assets/wizualizacja/przod.webp" data-alt="Wizualizacja, przód: czarna koszulka, logo wzoru 1 na lewej piersi" aria-label="Powiększ: Wizualizacja, przód: czarna koszulka, logo wzoru 1 na lewej piersi"><img src="assets/wizualizacja/przod.webp" alt="Wizualizacja, przód: czarna koszulka, logo wzoru 1 na lewej piersi" width="1200" height="1200" loading="lazy"><span class="inf-plansza__et">Przód · lewa pierś</span></a></div><div class="panel" id="w-tyl"><a class="inf-plansza" href="#" data-otworz="m-pow" data-plansza="tyl" data-src="assets/wizualizacja/tyl.webp" data-alt="Wizualizacja, tył: czarna koszulka, logo wzoru 1 z nazwą firmy na plecach" aria-label="Powiększ: Wizualizacja, tył: czarna koszulka, logo wzoru 1 z nazwą firmy na plecach"><img src="assets/wizualizacja/tyl.webp" alt="Wizualizacja, tył: czarna koszulka, logo wzoru 1 z nazwą firmy na plecach" width="1200" height="1200" loading="lazy"><span class="inf-plansza__et">Tył · plecy</span></a></div>
+        <p class="inf-plansza__opis">Przykładowa plansza: „NAZWA FIRMY” i „USŁUGI” to wypełniacz wzoru 1 z katalogu. W wizualizacji dla klienta stoją jego dane.</p>
+      </div>
+      <div class="karta inf-podglad" data-stan="przygotowanie"><div class="ph" style="--ar:4/3;"><span class="ph__label">miejsce na wizualizację</span></div></div>
+      <div class="karta" data-stan="oczekuje poprawki-form potwierdz nowa ok ok1 poprawki"><h3>Historia wersji</h3>
+        <div style="margin-top:12px">
+          <div data-stan="nowa poprawki-form potwierdz" data-wer="2"><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 2 · aktualna</h3><small>opublikowana DD.MM.RRRR</small></div><div class="poz__prawa"><span class="status status--oczekuje">Oczekuje na akceptację</span></div></div><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 1</h3><small>opublikowana DD.MM.RRRR</small><p style="margin-top:8px"><b>Twoje uwagi:</b> treść uwag klienta do wersji 1</p></div><div class="poz__prawa"><span class="status status--poprawki">Wymaga poprawek</span></div></div></div>
+          <div data-stan="ok"><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 2 · aktualna</h3><small>zaakceptowana DD.MM.RRRR, godz. GG:MM</small></div><div class="poz__prawa"><span class="status status--ok">Zaakceptowano</span></div></div><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 1</h3><small>opublikowana DD.MM.RRRR</small><p style="margin-top:8px"><b>Twoje uwagi:</b> treść uwag klienta do wersji 1</p></div><div class="poz__prawa"><span class="status status--poprawki">Wymaga poprawek</span></div></div></div>
+          <div data-stan="ok1"><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 1 · aktualna</h3><small>zaakceptowana DD.MM.RRRR, godz. GG:MM</small></div><div class="poz__prawa"><span class="status status--ok">Zaakceptowano</span></div></div></div>
+          <div data-stan="oczekuje poprawki-form potwierdz" data-wer="1"><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 1 · aktualna</h3><small>opublikowana DD.MM.RRRR</small></div><div class="poz__prawa"><span class="status status--oczekuje">Oczekuje na akceptację</span></div></div></div>
+          <div data-stan="poprawki"><div class="poz poz--wersja"><span class="inf-mini inf-mini--wersja"><img src="assets/wizualizacja/tyl.webp" alt="" loading="lazy" width="1200" height="1200"></span><div><h3>Wersja 1 · aktualna</h3><small>opublikowana DD.MM.RRRR</small><p style="margin-top:8px"><b>Twoje uwagi:</b> treść uwag klienta do wersji 1</p></div><div class="poz__prawa"><span class="status status--poprawki">Wymaga poprawek</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kol kol--luz lepki">
+      <div class="karta inf-dotyczy"><h4>Czego dotyczy</h4><div class="inf-dotyczy__uklad"><span class="inf-mini"><img src="assets/glowna/p-01.webp" alt="Koszulka Malfini 200g na osobie" width="640" height="960" loading="lazy"></span><dl class="sumy" style="border:0;padding:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px">
+        <dt>Zamówienie</dt><dd>nr 00000</dd><dt>Produkt</dt><dd>Koszulka Malfini 200g z nadrukiem</dd>
+        <dt>Kolor</dt><dd>czarny</dd><dt>Rozmiar</dt><dd>XL, 10 szt.</dd><dt>Miejsce nadruku</dt><dd>lewa pierś i plecy</dd></dl></div></div>
+
+      <div class="karta kol inf-decyzja" data-stan="oczekuje nowa"><h3>Twoja decyzja</h3><p>Sprawdź nazwę firmy, numer telefonu, pisownię i miejsce nadruku.</p>
+        <button class="btn btn--pelny" type="button" onclick="ustawStan('potwierdz')">Akceptuję projekt</button>
+        <button class="btn btn--2 btn--pelny" type="button" onclick="ustawStan('poprawki-form')">Zgłaszam poprawki</button></div>
+
+      <div class="karta kol inf-decyzja" data-stan="potwierdz"><h3 id="potw-h" tabindex="-1">Potwierdź akceptację wersji <span class="wnr">1</span></h3><p>Po akceptacji projekt idzie do produkcji i nie można go już zmienić.</p>
+        <button class="btn btn--pelny" type="button" onclick="akceptuj()">Tak, akceptuję wersję <span class="wnr">1</span></button><button class="btn btn--tekst" type="button" onclick="wroc()">Wróć</button></div>
+
+      <div class="karta kol" data-stan="poprawki-form"><h3>Uwagi do wersji <span class="wnr">1</span></h3>
+        <div class="pole"><label for="uwagi">Opisz, co zmienić</label><textarea id="uwagi" aria-describedby="uwagi-b" aria-invalid="false" required></textarea><span class="pole__blad ukryj" id="uwagi-b" role="alert">Wpisz, co poprawić.</span></div>
+        <button class="btn btn--pelny" type="button" onclick="wyslijUwagi()">Wyślij uwagi</button><button class="btn btn--tekst" type="button" onclick="wroc()">Anuluj</button>
+        <p class="inf-klauzula">Administratorem Twoich danych osobowych jest ERNIS LAB, ul. W.Witosa 77, 32-851 Jadowniki. Przetwarzamy je, aby przygotować poprawioną wizualizację i zrealizować zamówienie (art. 6 ust. 1 lit. b RODO). Szczegóły w <a href="polityka-prywatnosci.html">Polityce prywatności</a>.</p></div>
+
+      <div class="karta kol"><h4>Wizualizacje w tym zamówieniu</h4>
+  <a class="wiersz-b inf-wiersz" href="wizualizacja.html" aria-current="true"><span class="inf-mini"><img src="assets/glowna/p-01.webp" alt="" width="640" height="960" loading="lazy"></span><span><b>Koszulka Malfini 200g z nadrukiem</b><br><small>ta wizualizacja</small></span><span data-stan="oczekuje poprawki-form potwierdz nowa"><span class="status status--oczekuje">Oczekuje na akceptację</span></span><span data-stan="ok ok1"><span class="status status--ok">Zaakceptowano</span></span><span data-stan="poprawki"><span class="status status--poprawki">Wymaga poprawek</span></span><span data-stan="przygotowanie"><span class="status ">Do przygotowania</span></span></a>
+  <a class="wiersz-b inf-wiersz" href="wizualizacja.html"><span class="inf-mini"><img src="assets/glowna/p-03.webp" alt="" width="640" height="960" loading="lazy"></span><span><b>Polar JHK Premium z haftem</b></span><span class="status status--ok">Zaakceptowano</span></a>
+  <p class="maly">Każdą wizualizację akceptujesz osobno.</p></div>
+    </div>
+  </div>
+</div></main>
+<div class="dolny-pasek" data-stan="oczekuje nowa"><button class="btn btn--2" type="button" onclick="ustawStan('poprawki-form')" style="flex:1">Zgłaszam poprawki</button><button class="btn" type="button" onclick="ustawStan('potwierdz')" style="flex:1">Akceptuję projekt</button></div>
+<div class="modal" id="m-pow"><div class="modal__okno" style="max-width:900px"><div class="rzad rzad--rozstaw"><h3>Podgląd w powiększeniu</h3><button class="btn btn--tekst" data-zamknij>Zamknij</button></div>
+  <img id="pow-img" class="inf-pow" src="assets/wizualizacja/przod.webp" alt="Wizualizacja, przód: czarna koszulka, logo wzoru 1 na lewej piersi" width="1200" height="1200"></div></div>
+<div class="stany"><b>Stan widoku (podgląd)</b><select data-stany aria-label="Stan widoku"><option value="oczekuje">oczekuje na akceptację (wersja 1)</option><option value="potwierdz">potwierdzenie akceptacji</option><option value="poprawki-form">zgłaszanie poprawek</option><option value="poprawki">wymaga poprawek (uwagi wysłane)</option><option value="ok1">zaakceptowano wersję 1</option><option value="nowa">nowa wersja po poprawkach (wersja 2)</option><option value="ok">zaakceptowano wersję 2</option><option value="przygotowanie">do przygotowania</option></select></div>
+
+<footer class="stopka stopka--krotka"><div class="w rzad rzad--rozstaw">
+  <span>ERNIS LAB · drukarnia odzieżowa</span>
+  <span><a href="tel:+48609184896">+48 609 184 896</a> · <a href="mailto:kontakt@koszulkafachowca.pl">kontakt@koszulkafachowca.pl</a></span>
+  <span><a href="jak-zamawiac.html">Regulamin</a> · <a href="jak-zamawiac.html">Polityka zwrotów</a></span>
+</div></footer>
+<script>
+(function(){
+var s=document.querySelector('select[data-stany]'),b=document.body,W2=['nowa','ok'],W1=['oczekuje','ok1','poprawki','przygotowanie'];
+function wer(v){if(W2.indexOf(v)>-1)b.classList.add('wer2');if(W1.indexOf(v)>-1)b.classList.remove('wer2');
+  var n=b.classList.contains('wer2')?'2':'1';document.querySelectorAll('.wnr').forEach(function(e){e.textContent=n;});}
+s.addEventListener('change',function(){wer(s.value);});wer(s.value);
+window.ustawStan=function(v){s.value=v;s.dispatchEvent(new Event('change'));
+  var cel={potwierdz:'#potw-h','poprawki-form':'#uwagi',ok:'#kom-ok',ok1:'#kom-ok1',poprawki:'#kom-popr'}[v];
+  var e=cel&&document.querySelector(cel);if(e){e.focus({preventScroll:true});e.scrollIntoView({block:'center'});}};
+window.akceptuj=function(){ustawStan(b.classList.contains('wer2')?'ok':'ok1');};
+window.wroc=function(){ustawStan(b.classList.contains('wer2')?'nowa':'oczekuje');};
+window.wyslijUwagi=function(){var t=document.getElementById('uwagi'),p=t.closest('.pole'),m=document.getElementById('uwagi-b'),pusto=!t.value.trim();
+  p.classList.toggle('pole--blad',pusto);m.classList.toggle('ukryj',!pusto);t.setAttribute('aria-invalid',pusto?'true':'false');
+  if(pusto){t.focus();return;}ustawStan('poprawki');};
+document.getElementById('uwagi').addEventListener('input',function(){if(this.value.trim()){this.closest('.pole').classList.remove('pole--blad');document.getElementById('uwagi-b').classList.add('ukryj');this.setAttribute('aria-invalid','false');}});
+// powiększenie pokazuje stronę, która jest w zakładce
+document.querySelectorAll('[data-plansza]').forEach(function(a){a.addEventListener('click',function(){var i=document.getElementById('pow-img');i.src=a.dataset.src;i.alt=a.dataset.alt;});});
+})();
+</script>
+<script src="assets/js/wspolne.js" defer></script>
+<script src="assets/js/sklep.js"></script>
+</body>
+</html>

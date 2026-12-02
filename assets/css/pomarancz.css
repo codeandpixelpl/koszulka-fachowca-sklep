@@ -1,0 +1,24 @@
+/* Pomarańczowe przyciski i wyróżnienia: biały napis (Grzegorz 2.12.2026: „dopracuj widoczność, na pomarańczowych przyciskach białe napisy”).
+   Plik ładuje się ostatni na głównej i podstronach. Hover idzie w ciemniejszy pomarańcz, bo jaśniejszy z bielą traci kontrast. */
+:root { --pomarancz-ciemny: #D93F00; }
+
+.btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled),
+body.sk .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled),
+.zam .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled),
+.kt .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled),
+.inf .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled) { color: #fff; }
+
+.btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled):hover,
+body.sk .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled):hover,
+.zam .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled):hover,
+.kt .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled):hover,
+.inf .btn:not(.btn--2):not(.btn--tekst):not(.btn--jasny):not(:disabled):hover,
+.inf-ciemna .btn:not(.btn--2):hover, .inf-decyzja .btn:not(.btn--2):hover { background: var(--pomarancz-ciemny); border-color: var(--pomarancz-ciemny); color: #fff; }
+
+.inf .btn--laduje::before { border-color: #fff; border-right-color: transparent; }
+
+/* inne pomarańczowe pola z ciemnym tekstem */
+.kt .kt-menu__poz.jest, .kt .kt-menu__poz.jest .ik,
+.inf .inf-dok-nav .znacznik[aria-current="page"],
+.miejsce__pole.wybrane,
+.sk-cena > .sk-cena__znak { color: #fff; }
