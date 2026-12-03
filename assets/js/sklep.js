@@ -107,7 +107,8 @@
   // karta produktu: liczba sztuk -> próg rabatowy i ceny
   var licz = $('#sztuki');
   if (licz && window.PROGI) {
-    var fmt = function (x) { return x.toFixed(2).replace('.', ',') + ' zł'; };
+    // jeden format kwot z odstępem tysięcy (window.kfZl na karcie produktu i w zamówieniu; audyt ZEW-PKT-15)
+    var fmt = window.kfZl || function (x) { return x.toFixed(2).replace('.', ',') + ' zł'; };
     var przelicz = function () {
       var n = Math.max(1, parseInt(licz.value, 10) || 1); licz.value = n;
       $$('input[data-sztuki]').forEach(function (e) { e.value = n; });
@@ -122,8 +123,8 @@
       // podpis „w tym rabat ilościowy …” pod sumą znika, gdy rabatu nie ma (pierwszy próg)
       $$('[data-rabat-wiersz]').forEach(function (e) { e.hidden = !i; });
       $$('[data-cena=sztuki]').forEach(function (e) { e.textContent = n; });
-      // punkty lojalnościowe (zasady robocze, 3.12.2026): 1 pkt za każdą pełną złotówkę netto, mnożnik w data-pkt-za-zl
-      $$('.sk-suma [data-pkt]').forEach(function (e) { e.textContent = Math.floor(n * p.brutto / 1.23 * (+e.getAttribute('data-pkt-za-zl') || 1) + 1e-6); });
+      // punkty lojalnościowe (zasady robocze, 3.12.2026): ten sam wzór co koszyk i zamówienie, window.kfPkt.naliczone()
+      if (window.kfPkt) $$('.sk-suma [data-pkt]').forEach(function (e) { e.textContent = window.kfPkt.naliczone(n * p.brutto); });
       var nast = window.PROGI[i + 1], d = $('#do-progu');
       if (d) d.textContent = nast ? 'Do ceny ' + fmt(nast.brutto) + ' brutto za sztukę brakuje ' + (nast.od - n) + '\u00a0szt.' : 'Masz najniższą cenę: ' + fmt(p.brutto) + ' brutto za sztukę.';
     };
