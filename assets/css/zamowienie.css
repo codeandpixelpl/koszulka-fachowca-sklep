@@ -180,12 +180,13 @@
 .zam .sumy .maly { color: var(--szary-jasny); }
 .zam .sumy__ponizej { margin-top: 22px; }
 .zam .sumy__opis { margin-top: 14px; }
-/* czas projektu: jaśniejsza pigułka, pomarańczowe koło z białą ikoną (Grzegorz 2.12: „popraw widoczność”) */
-.zam .zam__czas { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px 10px 10px;
-  border-radius: 14px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: #fff;
-  font-size: 14px; font-weight: 700; line-height: 1.4; text-align: left; }
-.zam__czas-ik { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
-.zam__czas-ik .ik { width: 18px; height: 18px; }
+/* czas projektu: cichy wiersz pod przyciskiem, bez pigułki i koła (Grzegorz 3.12: „ten czas zamówienia zrobić inaczej, nie jest
+   to takie istotne jak pkty”; wcześniej 2.12 pigułka z pomarańczowym kołem) */
+.zam .zam__czas { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 12px; padding: 0 2px;
+  border-radius: 0; background: none; box-shadow: none; color: var(--szary-jasny);
+  font-size: 13px; font-weight: 600; line-height: 1.4; text-align: left; }
+.zam__czas-ik { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 0; background: none; color: var(--szary-jasny); }
+.zam__czas-ik .ik { width: 16px; height: 16px; }
 .zam .sumy__opis + .zam__czas { margin-top: 10px; }
 
 /* ------------------------------------------------------------ sekcje pod koszykiem: nagłówek jak na stronie głównej */
