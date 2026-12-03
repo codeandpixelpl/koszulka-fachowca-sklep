@@ -122,6 +122,8 @@
       // podpis „w tym rabat ilościowy …” pod sumą znika, gdy rabatu nie ma (pierwszy próg)
       $$('[data-rabat-wiersz]').forEach(function (e) { e.hidden = !i; });
       $$('[data-cena=sztuki]').forEach(function (e) { e.textContent = n; });
+      // punkty lojalnościowe (zasady robocze, 3.12.2026): 1 pkt za każdą pełną złotówkę netto, mnożnik w data-pkt-za-zl
+      $$('.sk-suma [data-pkt]').forEach(function (e) { e.textContent = Math.floor(n * p.brutto / 1.23 * (+e.getAttribute('data-pkt-za-zl') || 1) + 1e-6); });
       var nast = window.PROGI[i + 1], d = $('#do-progu');
       if (d) d.textContent = nast ? 'Do ceny ' + fmt(nast.brutto) + ' brutto za sztukę brakuje ' + (nast.od - n) + '\u00a0szt.' : 'Masz najniższą cenę: ' + fmt(p.brutto) + ' brutto za sztukę.';
     };

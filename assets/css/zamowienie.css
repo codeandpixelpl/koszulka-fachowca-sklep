@@ -455,3 +455,14 @@
 .zam__gosc p { color: var(--grafit); font-size: 14px; line-height: 1.55; }
 .zam__gosc .maly { color: var(--szary); font-size: 13px; }
 .zam__gosc .btn { width: 100%; margin-top: 4px; }
+
+/* ------------------------------------------------------------ punkty lojalnościowe w podsumowaniu koszyka (3.12.2026, zasady robocze) */
+.zam .sumy__pkt { margin-top: 14px; }
+.zam .sumy__pkt-rzad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.zam .sumy__pkt-saldo { flex: 1 1 150px; margin: 0; color: var(--szary-jasny); font-size: 14px; line-height: 1.4; }
+.zam .sumy__pkt-saldo b { color: #fff; font-weight: 800; white-space: nowrap; }
+.zam .sumy .sumy__pkt .btn { flex: none; width: auto; min-height: 48px; margin: 0; padding: 0 18px; }
+.zam .sumy__pkt .kom { margin: 6px 0; padding: 10px 12px; font-size: 13px; }
+.zam .sumy__pkt-gosc { margin: 0; color: var(--szary-jasny); font-size: 14px; line-height: 1.4; }
+.zam .sumy__pkt-gosc a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+.zam .sumy__razem .pkt { margin-top: 12px; }
