@@ -539,14 +539,15 @@ body.gl:has(.blok--hero[data-w="1"]) .ruch__lista .ik, body.podstrona .ruch__lis
 @media (min-width: 1100px) { .nl + .blok--stopka .st, .nl + .st { padding-top: 0; } }
 
 /* ------------------------------------------------------------ punkty lojalnościowe (3.12.2026)
-   Pigułka „otrzymasz N pkt” na ciemnym podsumowaniu karty produktu i koszyka, w tym samym rysunku co pigułka czasu projektu.
+   Pigułka „otrzymasz N pkt” na ciemnym podsumowaniu karty produktu, koszyka i zamówienia. Własny rysunek (Grzegorz 3.12: „pkt się zlewają
+   z resztą”): pomarańczowa poświata i obwódka, białe koło z pomarańczową gwiazdą, większa liczba; czas projektu obok jest cichym wierszem.
    Zasady naliczania i wymiany są robocze (flaga „Braki treści”). */
-.pkt { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; margin: 14px 0 0; padding: 10px 14px 10px 10px;
-  border-radius: 14px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: #fff;
-  font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; }
-.pkt b { color: #fff; font-weight: 800; white-space: nowrap; } /* biała liczba: pomarańcz na ciemnej pigułce miał 3,6–4,0:1 (audyt ZEW-PKT-05) */
-.pkt__ik { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
-.pkt__ik .ik { width: 18px; height: 18px; }
+.pkt { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px 12px 12px;
+  border-radius: 14px; background: linear-gradient(100deg, rgb(252 76 2 / .30), rgb(252 76 2 / .12)); box-shadow: inset 0 0 0 1.5px rgb(252 76 2 / .75);
+  color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; }
+.pkt b { color: #fff; font-size: 16px; font-weight: 800; white-space: nowrap; } /* biała liczba: pomarańcz na ciemnym tle miał 3,6–4,0:1 (audyt ZEW-PKT-05) */
+.pkt__ik { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--pomarancz); }
+.pkt__ik .ik { width: 20px; height: 20px; fill: currentColor; }
 .pkt__link { display: inline; padding: 2px 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline;
   text-underline-offset: 3px; cursor: pointer; }
 .pkt__link:hover, .pkt__link:focus-visible { color: #fff; text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; } /* tekst zostaje biały, kontrast pomarańczu 3,88:1 (audyt ZEW-PKT-16) */
