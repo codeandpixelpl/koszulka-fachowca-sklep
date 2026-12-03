@@ -31,11 +31,12 @@
   <div class="sumy__w"><dt>Wartość produktów</dt><dd><span data-suma="wartosc">1 150,00 zł</span></dd></div>
   <div class="sumy__w"><dt>Dopłaty za znakowanie</dt><dd>0,00 zł</dd></div>
   <div class="sumy__w" data-stan="kupon-ok"><dt>Kupon <small>FACHOWIEC50</small></dt><dd><span data-suma="kupon">−50,00 zł</span></dd></div>
+  <div class="sumy__w" data-pkt-wiersz hidden><dt>Punkty lojalnościowe <small><span data-suma="pkt-uzyte">420</span> pkt</small></dt><dd><span data-suma="pkt">−42,00 zł</span></dd></div>
   <div class="sumy__w"><dt>Dostawa<small>Firma kurierska</small></dt><dd>00,00 zł</dd></div>
 </dl><div class="sumy__razem"><dl>
   <div class="sumy__w sumy__w--brutto"><dt>Razem brutto z dostawą</dt><dd><span data-suma="brutto">1 150,00 zł</span></dd></div>
   <div class="sumy__w sumy__w--netto"><dt>netto</dt><dd><span data-suma="netto">934,96 zł</span></dd></div>
-</dl><p class="sumy__rabat" data-suma-rabat>w tym rabat ilościowy <span data-suma="rabat">20,00 zł</span></p></div><a class="btn btn--pelny btn--2" href="konto-zamowienie.html" data-stan="konto">Zobacz zamówienie</a></div><form class="karta zam__gosc" data-stan="ok przelew" action="konto-zamowienie.html"><h2 class="zam__kh">Śledź zamówienie</h2><p>Status zamówienia i link do wizualizacji wyślemy e-mailem na adres podany w zamówieniu. Konto nie jest potrzebne.</p><p class="maly">Jeśli chcesz widzieć zamówienie i wizualizacje w jednym miejscu, ustaw hasło. Konto założymy na ten sam adres e-mail.</p><div class="pole"><label for="p-haslo">Hasło (min. 8 znaków)</label><input id="p-haslo" type="password" autocomplete="new-password" minlength="8" required></div><button class="btn btn--pelny" type="submit">Załóż konto i śledź zamówienie</button></form></div>
+</dl><p class="sumy__rabat" data-suma-rabat>w tym rabat ilościowy <span data-suma="rabat">20,00 zł</span></p><p class="pkt brak-tresci" data-brak="zasady punktów robocze: 1 pkt za każdą złotówkę netto, 100 pkt = 10 zł rabatu, saldo 420 pkt przykładowe; czeka na zasady naliczania i wymiany od klienta" data-stan="konto"><span class="pkt__ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span aria-live="polite">Po opłaceniu zamówienia dopiszemy do konta <b><span data-pkt data-pkt-za-zl="1">934</span> pkt</b>.</span></p></div><a class="btn btn--pelny btn--2" href="konto-zamowienie.html" data-stan="konto">Zobacz zamówienie</a></div><form class="karta zam__gosc" data-stan="ok przelew" action="konto-zamowienie.html"><h2 class="zam__kh">Śledź zamówienie</h2><p>Status zamówienia i link do wizualizacji wyślemy e-mailem na adres podany w zamówieniu. Konto nie jest potrzebne.</p><p class="maly">Jeśli chcesz widzieć zamówienie i wizualizacje w jednym miejscu, ustaw hasło. Konto założymy na ten sam adres e-mail.</p><div class="pole"><label for="p-haslo">Hasło (min. 8 znaków)</label><input id="p-haslo" type="password" autocomplete="new-password" minlength="8" required></div><button class="btn btn--pelny" type="submit">Załóż konto i śledź zamówienie</button></form></div>
   </div>
 </div></main>
 <div class="stany"><b>Stan widoku (podgląd)</b><select data-stany aria-label="Stan widoku"><option value="ok">płatność przyjęta, gość</option><option value="konto">płatność przyjęta, klient zalogowany</option><option value="przelew">przelew tradycyjny, płatność w toku</option><option value="blad">płatność nieudana</option></select></div>
@@ -45,7 +46,31 @@
   <span><a href="tel:+48609184896">+48 609 184 896</a> · <a href="mailto:kontakt@koszulkafachowca.pl">kontakt@koszulkafachowca.pl</a></span>
   <span><a href="jak-zamawiac.html">Regulamin</a> · <a href="jak-zamawiac.html">Polityka zwrotów</a></span>
 </div></footer>
-
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var PKT = {"saldo": 420, "wartosc": 0.1, "zaZl": 1}, u = 0;
+  try { u = +(sessionStorage.getItem('kf-pkt-uzyte') || 0); } catch (e) {}
+  if (/[?&]pkt=1/.test(location.search)) u = PKT.saldo;
+  var w = $('[data-pkt-wiersz]'), b = $('[data-suma="brutto"]'), n = $('[data-suma="netto"]');
+  if (!w || !b) return;
+  function zl(x) {
+    var s = (Math.round(x * 100) / 100).toFixed(2).split('.');
+    return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ',' + s[1] + '\u00a0zł';
+  }
+  var baza = parseFloat(b.textContent.replace(/[^0-9,]/g, '').replace(',', '.'));
+  u = Math.max(0, Math.min(u, Math.floor(baza / PKT.wartosc + 1e-6)));
+  var brutto = baza - u * PKT.wartosc;
+  if (u) {
+    w.hidden = false;
+    $('[data-suma="pkt-uzyte"]', w).textContent = u;
+    $('[data-suma="pkt"]', w).textContent = '−' + zl(u * PKT.wartosc);
+    b.textContent = zl(brutto);
+    if (n) n.textContent = zl(brutto / 1.23);
+  }
+  var z = $('.sumy__razem [data-pkt]'); if (z) z.textContent = Math.floor(brutto / 1.23 * PKT.zaZl + 1e-6);
+})();
+</script>
 <script src="assets/js/wspolne.js" defer></script>
 <script src="assets/js/sklep.js"></script>
 </body>
