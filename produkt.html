@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karta produktu · Koszulka Fachowca</title>
@@ -143,6 +143,7 @@
         </dl>
         <p class="sk-suma__netto"><span class="t-redakcja" data-cena="razem-netto">382,11 zł</span> netto</p>
         <p class="sk-suma__rabat" data-rabat-wiersz>w tym rabat ilościowy <span class="t-redakcja" data-cena="rabat">20,00 zł</span></p></div>
+        <p class="pkt brak-tresci" data-brak="zasady punktów robocze: 1 pkt za każdą złotówkę netto, 100 pkt = 10 zł rabatu, saldo 420 pkt przykładowe; czeka na zasady naliczania i wymiany od klienta"><span class="pkt__ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span>Za ten zakup otrzymasz <b><span data-pkt>382</span> pkt</b> <button type="button" class="pkt__link" data-otworz="m-punkty">Jak działają punkty?</button></span></p>
         <div class="sk-dodaj"><div class="licznik"><button type="button" data-krok="-1" aria-label="Mniej">−</button><input id="sztuki" type="text" inputmode="numeric" value="10" aria-label="Liczba sztuk"><button type="button" data-krok="1" aria-label="Więcej">+</button></div><p class="sk-dodaj__prog t-nasz" id="do-progu" aria-live="polite"></p>
         <button class="btn btn--pelny" type="button" data-otworz="m-dodano" data-stan="domyslny plik-dodawanie plik-dodany plik-blad blad-rozmiar blad-znak blad-miejsce dodano promocja">Dodaj do koszyka</button>
         <button class="btn btn--pelny" type="button" disabled data-stan="niedostepny">Produkt niedostępny</button></div>
@@ -185,6 +186,7 @@
 <div class="dolny-pasek"><span class="cena"><b class="t-redakcja" data-cena="razem-brutto">470,00 zł</b><small>razem brutto</small></span><div class="licznik licznik--pasek"><button type="button" data-krok="-1" aria-label="Mniej">−</button><input id="sztuki-pasek" data-sztuki type="text" inputmode="numeric" value="10" aria-label="Liczba sztuk"><button type="button" data-krok="1" aria-label="Więcej">+</button></div><button class="btn" type="button" data-otworz="m-dodano">Dodaj do koszyka</button></div>
 
 <div class="modal" id="m-cena"><div class="modal__okno kol"><div class="rzad rzad--rozstaw"><h2>Co obejmuje cena znakowania</h2><button class="btn btn--tekst" data-zamknij>Zamknij</button></div><p>Cena zawiera znakowanie.</p><p class="brak-tresci" data-brak="czeka na zasady znakowania: co jest w cenie i za co jest dopłata"></p></div></div>
+<div class="modal" id="m-punkty"><div class="modal__okno kol"><div class="rzad rzad--rozstaw"><h2>Punkty lojalnościowe</h2><button class="btn btn--tekst" data-zamknij>Zamknij</button></div><ul class="pkt-zasady brak-tresci" data-brak="zasady punktów robocze: 1 pkt za każdą złotówkę netto, 100 pkt = 10 zł rabatu, saldo 420 pkt przykładowe; czeka na zasady naliczania i wymiany od klienta"><li>Za każdą złotówkę netto wartości zamówienia otrzymujesz 1 pkt.</li><li>100 pkt to 10,00 zł rabatu na kolejne zamówienie.</li><li>Punkty zbierasz i wymieniasz po zalogowaniu na konto.</li><li>Punkty dopisujemy do konta po opłaceniu zamówienia.</li><li>Punkty wymieniasz w koszyku, w podsumowaniu zamówienia.</li></ul><p class="maly"><a href="logowanie.html">Zaloguj się albo załóż konto</a></p></div></div>
 <div class="modal" id="m-dodano"><div class="modal__okno kol kol--luz"><div class="rzad rzad--rozstaw"><h2>Dodano do koszyka</h2><button class="btn btn--tekst" data-zamknij>Zamknij</button></div>
   <div class="poz sk-dodano"><div class="foto"><img id="d-foto" src="assets/sklep/o-01.webp" alt=""></div><div><h3>Koszulka Malfini 200g z nadrukiem</h3><dl>
     <dt>Kolor</dt><dd id="d-kolor">niebieski</dd><dt>Rozmiar</dt><dd id="d-rozm">L, 10 szt.</dd>

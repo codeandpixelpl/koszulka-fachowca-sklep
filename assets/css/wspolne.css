@@ -537,3 +537,17 @@ body.gl:has(.blok--hero[data-w="1"]) .ruch__lista .ik, body.podstrona .ruch__lis
     background-image: url("../newsletter/tkanina-1.webp"); }
 }
 @media (min-width: 1100px) { .nl + .blok--stopka .st, .nl + .st { padding-top: 0; } }
+
+/* ------------------------------------------------------------ punkty lojalnościowe (3.12.2026)
+   Pigułka „otrzymasz N pkt” na ciemnym podsumowaniu karty produktu i koszyka, w tym samym rysunku co pigułka czasu projektu.
+   Zasady naliczania i wymiany są robocze (flaga „Braki treści”). */
+.pkt { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; margin: 14px 0 0; padding: 10px 14px 10px 10px;
+  border-radius: 14px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: #fff;
+  font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; }
+.pkt b { color: var(--pomarancz); font-weight: 800; white-space: nowrap; }
+.pkt__ik { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pomarancz); color: #fff; }
+.pkt__ik .ik { width: 18px; height: 18px; }
+.pkt__link { display: inline; padding: 2px 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; }
+.pkt__link:hover, .pkt__link:focus-visible { color: var(--pomarancz); }
+.pkt-zasady { display: grid; gap: 8px; margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }

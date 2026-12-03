@@ -259,6 +259,8 @@ body.sk .licznik button { width: 48px; height: 48px; font-size: 22px; }
 body.sk .licznik input { width: 64px; border-color: var(--linia); font: 800 17px var(--kroj); }
 /* licznik sztuk w rzędzie z „Dodaj do koszyka”: licznik po lewej, przycisk wypełnia resztę, na wąskim ekranie przycisk schodzi pod licznik */
 .sk-dodaj { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+/* pigułka punktów lojalnościowych między sumą a licznikiem (3.12.2026) */
+.sk-suma .pkt { margin: 18px 0 18px; }
 .sk-dodaj .licznik { flex: none; color: var(--grafit); }
 body.sk .sk-dodaj .licznik button { height: auto; min-height: 56px; }
 .sk-dodaj .btn--pelny { flex: 1 1 220px; width: auto; }
