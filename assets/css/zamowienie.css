@@ -466,3 +466,14 @@
 .zam .sumy__pkt-gosc { margin: 0; color: var(--szary-jasny); font-size: 14px; line-height: 1.4; }
 .zam .sumy__pkt-gosc a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
 .zam .sumy__razem .pkt { margin-top: 12px; }
+/* nagłówek bloku punktów z linkiem do zasad (audyt ZEW-PKT-11), gość z liczbą punktów, zwrot punktów przy nieudanej płatności */
+.zam .sumy__pkt-gora { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 8px; }
+.zam .sumy__pkt-gora .sumy__kupon-et { margin-bottom: 0; }
+.zam .sumy__pkt-gora .pkt__link { font-size: 13px; }
+.zam .sumy__pkt-gosc b { color: #fff; font-weight: 800; white-space: nowrap; }
+.zam .zam__pkt-zwrot { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+/* okno zasad punktów w koszyku: „Zamknij” jako tekst, jak na karcie produktu (przyciski .zam są pełne i pomarańczowe) */
+.zam .modal .btn--tekst { width: auto; min-height: 44px; padding: 0 14px; border: 0; background: none; box-shadow: none; color: var(--grafit);
+  font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: none; text-decoration: underline; text-underline-offset: 3px; }
+.zam .modal .btn--tekst:hover { background: none; color: var(--grafit); text-decoration-color: var(--pomarancz); }
+.zam .sumy__pkt-gosc a { text-decoration: underline; }

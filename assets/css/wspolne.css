@@ -549,5 +549,5 @@ body.gl:has(.blok--hero[data-w="1"]) .ruch__lista .ik, body.podstrona .ruch__lis
 .pkt__ik .ik { width: 18px; height: 18px; }
 .pkt__link { display: inline; padding: 2px 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline;
   text-underline-offset: 3px; cursor: pointer; }
-.pkt__link:hover, .pkt__link:focus-visible { color: var(--pomarancz); }
+.pkt__link:hover, .pkt__link:focus-visible { color: #fff; text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; } /* tekst zostaje biały, kontrast pomarańczu 3,88:1 (audyt ZEW-PKT-16) */
 .pkt-zasady { display: grid; gap: 8px; margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
